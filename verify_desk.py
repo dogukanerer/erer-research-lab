@@ -11,6 +11,8 @@ import zipfile
 from pathlib import Path
 from xml.etree import ElementTree
 
+from playwright.sync_api import expect
+
 
 def verify_pack(raw, script, tamper=False, expected_script=None):
     with tempfile.TemporaryDirectory() as td, zipfile.ZipFile(io.BytesIO(raw)) as z:
@@ -168,9 +170,9 @@ def run(b, base, bind, audit, download, live):
         t.wait_for_selector("#srows td")
         t.select_option("#pair", "usdt")
         t.go_back()
-        t.wait_for_function("document.querySelector('#pair').value==='pair'")
+        expect(t.locator("#pair")).to_have_value("pair")
         t.go_forward()
-        t.wait_for_function("document.querySelector('#pair').value==='usdt'")
+        expect(t.locator("#pair")).to_have_value("usdt")
         for theme in ("light", "dark"):
             t.emulate_media(color_scheme=theme)
             for w in (320, 375, 768, 1024, 1440):

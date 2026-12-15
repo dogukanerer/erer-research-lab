@@ -9,7 +9,7 @@ from pathlib import Path
 from time import perf_counter
 from urllib.parse import unquote, urlparse
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 import verify_desk
 from lab import LICENSE, SITE
@@ -147,7 +147,7 @@ def explore(t, width):
     t.fill("#query", "theme")
     assert t.locator("#results button").count() == 1
     t.keyboard.press("Escape")
-    t.wait_for_function("document.activeElement.id==='chart'")
+    expect(t.locator("#chart")).to_be_focused()
     t.keyboard.press("/")
     t.keyboard.press("Shift+Tab")
     assert t.evaluate("document.activeElement.id") == "close"
@@ -198,7 +198,7 @@ def advanced(t):
         t.check("#" + key)
     t.select_option("#metric", "ratio")
     t.click("#ranges button:nth-child(4)")
-    t.wait_for_function("document.querySelector('#count').innerText.includes('daily')")
+    expect(t.locator("#count")).to_contain_text("daily")
     start = perf_counter()
     t.click("[data-sort=display]")
     t.evaluate(
@@ -240,7 +240,7 @@ def advanced(t):
     )
     assert "?" not in t.url and t.input_value("#asset") == "both"
     t.click("#share")
-    t.wait_for_function("document.getElementById('share').innerText==='Copied'")
+    expect(t.locator("#share")).to_have_text("Copied")
 
 
 def edition(t, theme, width):
@@ -380,10 +380,7 @@ with sync_playwright() as p:
                 if name == "research" and width == 1440:
                     for k in ("apa", "bib"):
                         t.click("#" + k)
-                        t.wait_for_function(
-                            "id => document.getElementById(id).innerText==='Copied'",
-                            arg=k,
-                        )
+                        expect(t.locator("#" + k)).to_have_text("Copied")
                         assert "One week" in t.evaluate(
                             "navigator.clipboard.readText()"
                         )
@@ -447,9 +444,7 @@ with sync_playwright() as p:
         if t.is_visible("#supplyTab"):
             t.route("**/data/supply.json", lambda r: r.fulfill(json={"rows": []}))
             t.click("#supplyTab")
-            t.wait_for_function(
-                "document.getElementById('supplyStatus').textContent.includes('unavailable')"
-            )
+            expect(t.locator("#supplyStatus")).to_contain_text("unavailable")
             t.click("#networkTab")
             assert t.locator("#values td").count() > 0
             t.unroute("**/data/supply.json")
