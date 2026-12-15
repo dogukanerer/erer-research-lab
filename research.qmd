@@ -1,0 +1,49 @@
+---
+title: Research
+description: "How much does the gap between Bitcoin and Ethereum depend on the measure of activity?"
+---
+
+::: {.eyebrow}
+Field study 001 &nbsp; / &nbsp; 17–23 May 2026 UTC
+:::
+
+## One week, two measures of activity {#study}
+
+::: {.finding}
+Ethereum recorded **3.37 times** as many transactions as Bitcoin. Counting active address-days narrowed the ratio to **1.37**.
+:::
+
+```{=html}
+<figure class="ratios" aria-label="Historical ETH to BTC ratios, 17–23 May 2026"><figcaption>ETH / BTC · 17–23 May 2026</figcaption><div><b>3.37×</b> transactions</div><div><b>1.37×</b> active address-days</div></figure>
+```
+
+[Explore related data →](index.html?context=activity-week&range=Custom&from=2026-05-17&to=2026-05-23&asset=both&metric=TxCnt&ma=0&log=0&events=0){.paper-link}
+
+| Network | Transactions | Active address-days |
+|:--|--:|--:|
+| Bitcoin | 4,481,770 | 4,359,447 |
+| Ethereum | 15,109,848 | 5,985,237 |
+
+## 01 / How to read the comparison
+
+For each network we summed Coin Metrics’ daily transaction count (`TxCnt`) and daily active address count (`AdrActCnt`) separately over seven complete UTC dates. We divided each Ethereum total by its Bitcoin counterpart and rounded the ratios to two decimals. The next date contained no observations for these fields.
+
+An address active every day contributes seven address-days. One person can use multiple addresses and a single service address can represent many people. Bitcoin can batch payments and Ethereum transactions can trigger multiple contract calls. Neither ratio measures people or economic value. This window alone cannot establish a trend or its cause.
+
+## 02 / Reproduce the result
+
+[Coin Metrics, Inc · source CSVs](https://github.com/coinmetrics/data/tree/f1a36afb962731c387bb03982758ab0103063da5/csv) · [CC BY-NC 4.0 (NonCommercial)](https://creativecommons.org/licenses/by-nc/4.0/) · [Fixed JSON](data/study.json) · [Python (MIT)](https://github.com/dogukanerer/erer-research-lab/blob/main/lab.py)
+
+Collected 14 December 2026 at 07:51:01 UTC. We selected the two series, converted the counts to integers and reshaped the files to one row per network and date. Run `python lab.py study` from the repository to verify the SHA-256 digest and recompute the totals.
+
+`58dd3e0629a2389ddbb515e51ac26a562fda2796e8fb41aab1bf2bbb6d4cd8a3`
+
+## Research archive
+
+[NextMove](nextmove/index.html) examines early trading in decentralized exchanges. Follow the [evidence explorer](nextmove/evidence.html) and [replication record](nextmove/replication.html) to inspect the historical results and their limits.
+
+## Cite this study
+
+```{=html}
+<button id="apa">Copy APA</button> <button id="bib">Copy BibTeX</button>
+```

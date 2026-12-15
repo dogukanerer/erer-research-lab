@@ -1,0 +1,87 @@
+name: Research Lab
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '37 14 * * *'
+  workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: 'Force Coin Metrics API refresh even if yesterday UTC is already published'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: lab-${{ github.event.pull_request.number || 'production' }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.13.15'
+      - run: |
+          python -m pip install --only-binary=:all: --no-deps -r requirements.txt
+          curl --fail --location --max-time 120 --retry 2 https://github.com/quarto-dev/quarto-cli/releases/download/v1.11.9/quarto-1.11.9-linux-amd64.tar.gz -o "$RUNNER_TEMP/quarto.tar.gz"
+          echo "9d037baa3b38ffac7217edca1d2e53760b0fab4d5749220740a32056e03a1530  $RUNNER_TEMP/quarto.tar.gz" | sha256sum -c -
+          mkdir "$RUNNER_TEMP/quarto"
+          tar -xzf "$RUNNER_TEMP/quarto.tar.gz" -C "$RUNNER_TEMP/quarto" --strip-components=1
+          export PATH="$RUNNER_TEMP/quarto/bin:$PATH"
+          echo "$RUNNER_TEMP/quarto/bin" >> "$GITHUB_PATH"
+          quarto --version
+          ruff check .
+          ruff format --check .
+          python -m unittest -v
+          python lab.py study
+          for module in *.js *.mjs; do node --check "$module"; done
+          node test_stats.mjs
+          node test_context.mjs
+      - if: github.event_name == 'pull_request'
+        run: python release.py
+      - if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force_refresh }}" = "true" ]; then
+            python release.py refresh --force
+          else
+            python release.py refresh
+          fi
+      - name: Verify browser flows and accessibility with axe-core 4.11.1
+        run: |
+          curl --fail --location --max-time 45 https://registry.npmjs.org/axe-core/-/axe-core-4.11.1.tgz -o "$RUNNER_TEMP/axe.tgz"
+          export AXE="$RUNNER_TEMP/axe.min.js"
+          tar -xzOf "$RUNNER_TEMP/axe.tgz" package/axe.min.js > "$AXE"
+          echo "7dbfabdfc6062936d79c873ddbb5f811a1219fca3928bd8cc9dd81f1e65f4720  $AXE" | sha256sum -c -
+          python browser.py
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+        with:
+          path: _site
+  deploy:
+    needs: verify
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - name: Check current branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: test "$(gh api repos/dogukanerer/erer-research-lab/commits/main --jq .sha)" = "$GITHUB_SHA"
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346

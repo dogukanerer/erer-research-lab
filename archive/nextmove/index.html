@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-10-19">
+<meta name="description" content="Overview of the NextMove second-origin replication study, research question, PONS baseline findings, frozen 62B0 parameters, and current 62B2A FAIL/HOLD gate status.">
+
+<title>NextMove — Second-Origin Replication Study – Erer Research Lab</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="./site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="./site_libs/quarto-nav/headroom.min.js"></script>
+<script src="./site_libs/clipboard/clipboard.min.js"></script>
+<script src="./site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="./site_libs/quarto-search/fuse.min.js"></script>
+<script src="./site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../nextmove/evidence.html" rel="next">
+<link href="../nextmove/assets/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="./site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="./site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="./site_libs/quarto-html/popper.min.js"></script>
+<script src="./site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="./site_libs/quarto-html/anchor.min.js"></script>
+<link href="./site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="./site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="./site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="./site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="./site_libs/bootstrap/bootstrap-5761cafa55920ddedffa83b74af88b0b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  
+  
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="./styles.css">
+<meta property="og:title" content="NextMove — Second-Origin Replication Study – Erer Research Lab">
+<meta property="og:description" content="Overview of the NextMove second-origin replication study, research question, PONS baseline findings, frozen 62B0 parameters, and current 62B2A FAIL/HOLD gate status.">
+<meta property="og:site_name" content="Erer Research Lab">
+<meta property="og:locale" content="en_US">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Erer Research Lab</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../nextmove/index.html" aria-current="page"> 
+<span class="menu-text">NextMove</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../nextmove/evidence.html"> 
+<span class="menu-text">Evidence Explorer</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-protocol--audit" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Protocol &amp; Audit</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-protocol--audit">    
+        <li>
+    <a class="dropdown-item" href="../nextmove/methodology.html">
+ <span class="dropdown-text">Methodology &amp; Attribution (62B0–62B5)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../nextmove/replication.html">
+ <span class="dropdown-text">Replication Gate Audit (62B2A HOLD)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../nextmove/governance.html">
+ <span class="dropdown-text">Research Governance &amp; Risk Register</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lab-studies" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Lab Studies</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lab-studies">    
+        <li>
+    <a class="dropdown-item" href="../research.html">
+ <span class="dropdown-text">Research</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../projects.html">
+ <span class="dropdown-text">Projects</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../notes.html">
+ <span class="dropdown-text">Engineering &amp; SQL Lab Notes</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../nextmove/index.html">1. Study Overview</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../nextmove/index.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">1. Study Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../nextmove/evidence.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">2. Evidence Explorer &amp; CIs</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../nextmove/methodology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3. Methodology &amp; Protocol</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../nextmove/replication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Replication Audit (62B2A)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../nextmove/governance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. Research Governance</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#research-question-in-plain-technical-terms" id="toc-research-question-in-plain-technical-terms" class="nav-link active" data-scroll-target="#research-question-in-plain-technical-terms">1. Research Question in Plain Technical Terms</a></li>
+  <li><a href="#key-verified-numbers-at-a-glance" id="toc-key-verified-numbers-at-a-glance" class="nav-link" data-scroll-target="#key-verified-numbers-at-a-glance">2. Key Verified Numbers At a Glance</a></li>
+  <li><a href="#research-pipeline-architecture-current-gate-status" id="toc-research-pipeline-architecture-current-gate-status" class="nav-link" data-scroll-target="#research-pipeline-architecture-current-gate-status">3. Research Pipeline Architecture &amp; Current Gate Status</a></li>
+  <li><a href="#locked-replication-parameters-stage-62b0-freeze" id="toc-locked-replication-parameters-stage-62b0-freeze" class="nav-link" data-scroll-target="#locked-replication-parameters-stage-62b0-freeze">4. Locked Replication Parameters (Stage 62B0 Freeze)</a></li>
+  <li><a href="#guide-to-the-technical-documentation" id="toc-guide-to-the-technical-documentation" class="nav-link" data-scroll-target="#guide-to-the-technical-documentation">5. Guide to the Technical Documentation</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">NextMove — Second-Origin Replication Study</h1>
+<p class="subtitle lead">An independent observational replication test of early-cohort DEX trading microstructure</p>
+</div>
+
+<div>
+  <div class="description">
+    Overview of the NextMove second-origin replication study, research question, PONS baseline findings, frozen 62B0 parameters, and current 62B2A FAIL/HOLD gate status.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">October 19, 2026</p>
+    </div>
+  </div>
+  
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">November 5, 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="breadcrumb-nav">
+<p><a href="../index.html">Erer Research Lab</a> › <strong>NextMove Overview</strong></p>
+</div>
+<section class="quick-answers-strip" aria-labelledby="nm-summary-heading">
+  <div class="quick-answers-header">
+    <h2 id="nm-summary-heading" class="quick-answers-title anchored">Executive Summary — Study Status at a Glance</h2>
+    <div>
+      <span class="status-pill status-pill-pass">PONS 61J0: Locked</span>
+      <span class="status-pill status-pill-hold">62B2A: FAIL / HOLD</span>
+    </div>
+  </div>
+  <div class="quick-answers-grid">
+    <div class="qa-item">
+      <div class="qa-question">Primary PONS Result (61J0)</div>
+      <div class="qa-answer">Both arms negative (<code>-40.92%</code> vs <code>-47.12%</code> at 1H; <code>-53.63%</code> vs <code>-56.61%</code> at 24H); <strong>9 of 9 primary 95% CIs cross zero</strong>.</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-question">Raw Candidate Universe (62B1A)</div>
+      <div class="qa-answer"><strong>160,331</strong> observed distinct-token origins on <code>robinhood</code> chain; <strong>160,237</strong> validated as raw-eligible in the 31-day window.</div>
+    </div>
+    <div class="qa-item">
+      <div class="qa-question">Active Replication Gate (62B2A)</div>
+      <div class="qa-answer"><strong>FAIL / HOLD</strong> — <strong>198 token rows</strong> with transaction-state accounting gaps + <code>2/2/4</code> buy/sell/flat mismatches. Stages <code>62B3–62B5</code> blocked.</div>
+    </div>
+  </div>
+</section>
+<section id="research-question-in-plain-technical-terms" class="level2">
+<h2 class="anchored" data-anchor-id="research-question-in-plain-technical-terms">1. Research Question in Plain Technical Terms</h2>
+<p>When a new token begins trading on a decentralized exchange (DEX), hundreds of transactions often occur within the first 30 minutes (<code>[t0, t0 + 1800s)</code>). Market participants frequently assume that wallets buying during this earliest window possess a repeatable informational or structural advantage over later participants.</p>
+<p><strong>NextMove tests that assumption rigorously:</strong></p>
+<ol type="1">
+<li><strong>Why study early-wallet behavior?</strong> On-chain transaction logs record every swap leg and token transfer, allowing us to separate <em>economically confirmed early net-buyers</em> (treatment cohort) from <em>structural control wallets</em> operating in the same market environment without early net-buy confirmation.</li>
+<li><strong>What did the baseline study (PONS) find?</strong> In our locked Primary Origin Null Study (<code>61J0</code>), early-cohort wallets did <strong>not</strong> achieve positive median returns. Both treatment and control cohorts suffered severe median losses (<strong>-40.92%</strong> to <strong>-56.61%</strong> across 1H, 6H, and 24H horizons), and <strong>all 9 primary 95% bootstrap confidence intervals for between-cohort differences crossed zero</strong>.</li>
+<li><strong>Why run a second-origin replication?</strong> Single-origin studies in cryptocurrency markets are vulnerable to sample noise and hindsight bias. NextMove locks all analytical rules in advance (<code>62A0</code> / <code>62B0</code>) and attempts to replicate the evaluation on an independently selected second origin on the <code>robinhood</code> blockchain—without peeking at forward prices or returns.</li>
+</ol>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Observational Research Disclosure
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>NextMove is an <strong>observational comparative study</strong>. It does not establish causal efficacy, does not backtest or recommend trading strategies, and makes no claims regarding profitability or forward investment returns. Both treatment and control cohorts in PONS experienced severe median losses (-40.92% to -56.61%).</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="key-verified-numbers-at-a-glance" class="level2">
+<h2 class="anchored" data-anchor-id="key-verified-numbers-at-a-glance">2. Key Verified Numbers At a Glance</h2>
+<div class="research-grid">
+<div class="research-card">
+<div>
+<div class="card-eyebrow">
+PONS Primary 1H Return (61J0)
+</div>
+<div class="card-metric">
+-40.92% vs -47.12%
+</div>
+<p>
+Treatment vs.&nbsp;control median simple forward return at 1H. Point difference is +6.20 pp, with 95% bootstrap CI <code>[-15.44 pp, +27.93 pp]</code> crossing zero.
+</p>
+</div>
+<div>
+<span class="status-pill status-pill-pass">Verified 61J0</span>
+</div>
+</div>
+<div class="research-card">
+<div>
+<div class="card-eyebrow">
+Primary Confirmatory CIs (61J0)
+</div>
+<div class="card-metric">
+9 / 9 Cross Zero
+</div>
+<p>
+Across 1H, 6H, and 24H horizons for usable exit coverage, median return difference, and severe downside (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mi>−</mi><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\le -90\%</annotation></semantics></math>), every primary 95% CI contains zero.
+</p>
+</div>
+<div>
+<span class="status-pill status-pill-locked">Inconclusive / Null</span>
+</div>
+</div>
+<div class="research-card">
+<div>
+<div class="card-eyebrow">
+Raw Origin Universe (62B1A)
+</div>
+<div class="card-metric">
+160,331 / 160,237
+</div>
+<p>
+160,331 total distinct token origins observed on the <code>robinhood</code> chain; 160,237 validated as raw-eligible within the frozen 31-day candidate window.
+</p>
+</div>
+<div>
+<span class="status-pill status-pill-pass">Validated 62B1A</span>
+</div>
+</div>
+<div class="research-card">
+<div>
+<div class="card-eyebrow">
+Feasibility Prefilter Gate (62B2A)
+</div>
+<div class="card-metric">
+198 Error Rows
+</div>
+<p>
+Independent validation caught 198 token rows with transaction-classification accounting gaps and 8 count mismatches (2 buy, 2 sell, 4 flat).
+</p>
+</div>
+<div>
+<span class="status-pill status-pill-hold">Gate: FAIL / HOLD</span>
+</div>
+</div>
+</div>
+<hr>
+</section>
+<section id="research-pipeline-architecture-current-gate-status" class="level2">
+<h2 class="anchored" data-anchor-id="research-pipeline-architecture-current-gate-status">3. Research Pipeline Architecture &amp; Current Gate Status</h2>
+<p>The study progresses through isolated, sequentially gated stages. Under our research governance rules, <strong>no downstream stage may execute while an upstream validation gate is in <code>FAIL</code> or <code>HOLD</code></strong>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage</th>
+<th>Name</th>
+<th>Analytical Scope</th>
+<th>Evidence Class</th>
+<th>Current Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>PONS (<code>61J0</code>)</strong></td>
+<td>Discovery &amp; OOS Synthesis</td>
+<td>Historical baseline on primary origin; 10,000-iteration bootstrap evaluation across 1H, 6H, and 24H horizons (plus 7D descriptive)</td>
+<td>Frozen Dune CSV (<code>61J0</code> / <code>61J0A</code>)</td>
+<td><strong>LOCKED / CLOSED</strong></td>
+</tr>
+<tr class="even">
+<td><strong><code>62A0</code> / <code>62B0</code></strong></td>
+<td>Replication Charter &amp; Spec Freeze</td>
+<td>Second-origin candidate universe rules, 31-day window, 40-wallet threshold, and deterministic <code>XXHASH64</code> selection protocol</td>
+<td>Frozen Dune CSV (<code>62A0</code> / <code>62B0</code>)</td>
+<td><strong>LOCKED / PASS</strong></td>
+</tr>
+<tr class="odd">
+<td><strong><code>62B1</code> / <code>62B1A</code></strong></td>
+<td>Raw First-DEX Origin Universe</td>
+<td>First-observed DEX trades on <code>robinhood</code> chain; 160,331 total observed token rows (160,237 raw-eligible)</td>
+<td>Frozen Dune CSV (<code>62B1A</code>)</td>
+<td><strong>VALIDATED / PASS</strong></td>
+</tr>
+<tr class="even">
+<td><strong><code>62B2</code> / <code>62B2A</code></strong></td>
+<td>DEX Feasibility Prefilter</td>
+<td>Necessary transaction-level prefilter in <code>[origin, origin + 1800s)</code> checking whether net-buy transactions can reach 40</td>
+<td>Frozen Dune CSV (<code>62B2A</code>)</td>
+<td><strong>FAIL / HOLD</strong> (198 token rows)</td>
+</tr>
+<tr class="odd">
+<td><strong><code>62B2C_V2</code> / <code>62B2CA_V2</code></strong></td>
+<td>Three-State Repair &amp; Gate Contract</td>
+<td>Experimental SQL repair (<code>ATTRIBUTION_REQUIRED</code>, <code>SAFELY_INELIGIBLE</code>, <code>UNRESOLVED</code>) + 5-state Python gate contract</td>
+<td>Local SQL &amp; 50/50 SQLite Tests</td>
+<td><strong>EXPERIMENTAL DRAFT</strong> (Not run on Dune)</td>
+</tr>
+<tr class="even">
+<td><strong><code>62B3</code></strong></td>
+<td>Canonical Wallet Attribution</td>
+<td>Reconcile DEX transaction net flows with ERC-20 transfer net deltas (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mrow><mi>−</mi><mn>6</mn></mrow></msup><annotation encoding="application/x-tex">10^{-6}</annotation></semantics></math> tolerance; single positive recipient; no pre-origin inventory)</td>
+<td>Not Materialized</td>
+<td><strong>BLOCKED BY 62B2A</strong></td>
+</tr>
+<tr class="odd">
+<td><strong><code>62B4</code> – <code>62B5</code></strong></td>
+<td>Pool Freeze &amp; Origin Selection</td>
+<td>Freeze validated <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">\ge 40</annotation></semantics></math>-wallet pool and rank individual candidates by <code>XXHASH64</code> unsigned ascending order</td>
+<td>Not Materialized</td>
+<td><strong>BLOCKED BY 62B2A / 62B3</strong></td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Why Stage 62B2A Is Halted — And Why That Matters
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>In canonical stage <code>62B2</code>, transactions whose <code>dex.trades</code> leg amounts contained <code>NULL</code> values produced <code>SUM(bought) - SUM(sold) = NULL</code>, causing those transactions to drop out of <code>BUY</code>, <code>SELL</code>, and <code>FLAT</code> counts while remaining in <code>early_dex_transactions</code>. Independent validation (<code>62B2A</code>) flagged <strong>198 affected token rows</strong> and halted the pipeline.</p>
+<p>Crucially, <strong>tokens with unresolved transaction counts cannot be silently dropped</strong> just to shrink the candidate pool, nor can a zero-row filtered query be mistaken for an empirically empty pool. Until the repaired three-state query (<code>62B2C_V2</code>) and its validator (<code>62B2CA_V2</code>) are executed and verified on real Dune/Trino data, the second-origin pipeline remains strictly at <strong>FAIL / HOLD</strong>.</p>
+</div>
+</div>
+<details class="evidence-receipt" data-evidence-receipt="62B0_SPEC_FREEZE">
+  <summary>
+    <span>📋 Evidence Receipt: Stage 62B0 &amp; 62B1A — Candidate Universe Freeze &amp; Raw Origin Validation</span>
+    <span class="status-pill status-pill-pass">Historical Validated Snapshot (SHA-256 Verified)</span>
+  </summary>
+  <div class="receipt-body">
+    <div class="receipt-grid">
+      <div class="receipt-field">
+        <span class="receipt-field-label">Specification Stage</span>
+        <span class="receipt-field-value"><code>62B0_SECOND_ORIGIN_CANDIDATE_UNIVERSE_SPECIFICATION_FREEZE</code> (Charter: <code>62A0</code>)</span>
+      </div>
+      <div class="receipt-field">
+        <span class="receipt-field-label">Source CSV &amp; SHA-256</span>
+        <span class="receipt-field-value"><code>62b0_..._freeze.csv</code> (<code>efa5594823e928e2...</code>) • <code>62b1a_..._validation.csv</code> (<code>424e73c309c2512d...</code>)</span>
+      </div>
+      <div class="receipt-field">
+        <span class="receipt-field-label">Candidate Discovery Window</span>
+        <span class="receipt-field-value"><code>2026-06-17 20:12:21 UTC</code> to <code>2026-07-18 20:12:21 UTC</code> (<code>START_INCLUSIVE_END_INCLUSIVE</code>)</span>
+      </div>
+      <div class="receipt-field">
+        <span class="receipt-field-label">Validated Universe Counts</span>
+        <span class="receipt-field-value"><code>160,331</code> observed distinct tokens; <code>160,237</code> raw-eligible; <code>0</code> duplicate groups; <code>0</code> mismatches</span>
+      </div>
+    </div>
+  </div>
+</details>
+<hr>
+</section>
+<section id="locked-replication-parameters-stage-62b0-freeze" class="level2">
+<h2 class="anchored" data-anchor-id="locked-replication-parameters-stage-62b0-freeze">4. Locked Replication Parameters (Stage 62B0 Freeze)</h2>
+<p>All replication parameters were formally frozen under protocol <code>62B0</code> prior to inspecting candidate outcomes:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parameter</th>
+<th>Frozen Specification</th>
+<th>Methodological Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Target Blockchain</strong></td>
+<td><code>robinhood</code></td>
+<td>Hold execution chain and source schema constant while testing an independent token origin</td>
+</tr>
+<tr class="even">
+<td><strong>Candidate Origin Window</strong></td>
+<td><code>2026-06-17 20:12:21 UTC</code> to <code>2026-07-18 20:12:21 UTC</code></td>
+<td>Fixed 31-day discovery window (<code>2,678,400</code> seconds), both endpoints inclusive (<code>START_INCLUSIVE_END_INCLUSIVE</code>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Canonical Origin (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>0</mn></msub><annotation encoding="application/x-tex">t_0</annotation></semantics></math>)</strong></td>
+<td><code>FIRST_OBSERVED_DEX_TRADE</code></td>
+<td>Earliest observed trade timestamp in <code>dex.trades</code> across bought and sold legs</td>
+</tr>
+<tr class="even">
+<td><strong>Early Cohort Window</strong></td>
+<td><code>[origin, origin + 1800s)</code></td>
+<td>Half-open 30-minute interval starting at <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mn>0</mn></msub><annotation encoding="application/x-tex">t_0</annotation></semantics></math> (<code>early_cohort_window_seconds = 1800</code>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Wallet Eligibility Threshold</strong></td>
+<td><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">\ge 40</annotation></semantics></math> verified unique early wallets</td>
+<td>Minimum structural cohort size (~10 observations per quartile before forward PnL evaluation)</td>
+</tr>
+<tr class="even">
+<td><strong>Transfer Match Tolerance</strong></td>
+<td><code>0.000001</code> relative tolerance</td>
+<td>Reconciles DEX transaction net flow with ERC-20 address transfer net delta (<code>EXACTLY_ONE_POSITIVE_NET_RECIPIENT_MATCH</code>)</td>
+</tr>
+<tr class="odd">
+<td><strong>Data Freeze Cutoff</strong></td>
+<td><code>2026-10-03 00:00:00 UTC</code></td>
+<td>Hard upper timestamp cutoff (<code>replication_data_freeze_cutoff_utc</code>) preventing look-ahead leakage</td>
+</tr>
+<tr class="even">
+<td><strong>Deterministic Selector Seed</strong></td>
+<td><code>NEXTMOVE_SECOND_ORIGIN_SELECTION_V1|20261003|PONS_REFERENCE_LOCKED</code></td>
+<td>Immutable seed concatenated with each eligible candidate’s canonical origin ID</td>
+</tr>
+<tr class="odd">
+<td><strong>Hash Ranking Policy</strong></td>
+<td><code>XXHASH64_SIGNED_SHIFT_TO_UNSIGNED_DECIMAL_ASC</code></td>
+<td>Ranks each eligible candidate individually; selects lowest hash value (tie-break: <code>canonical_origin_id ASC</code>)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="guide-to-the-technical-documentation" class="level2">
+<h2 class="anchored" data-anchor-id="guide-to-the-technical-documentation">5. Guide to the Technical Documentation</h2>
+<p>Explore each component of the NextMove study in detail:</p>
+<ul>
+<li><strong><a href="../nextmove/evidence.html">Interactive Evidence Explorer &amp; Limitations</a></strong> — Interactive horizon/family explorer, complete statistical tables from frozen stage <code>61J0</code> (primary, liquidity sensitivity, signal-scope sensitivity, and 7D descriptive horizons), SVG visual summaries, SHA-256 provenance ledger, and scope boundaries.</li>
+<li><strong><a href="../nextmove/methodology.html">Research Methodology</a></strong> — Step-by-step specification of canonical origin detection, the architectural separation between transaction-level feasibility prefiltering (<code>62B2</code>) and wallet-level transfer attribution (<code>62B3</code>), deterministic <code>XXHASH64</code> candidate selection (<code>62B5</code>), and OOS bootstrap inference.</li>
+<li><strong><a href="../nextmove/replication.html">Replication Status</a></strong> — Detailed stage tracker, root-cause anatomy of the 198-token accounting failure, the three-state quarantine design (<code>ATTRIBUTION_REQUIRED</code>, <code>SAFELY_INELIGIBLE</code>, <code>UNRESOLVED</code>), the five-state gate contract, and local simulation test results.</li>
+<li><strong><a href="../nextmove/governance.html">Research Governance</a></strong> — Priority ordering of scientific values, anti-outcome-peeking controls, evidence classification hierarchy (Dune verified vs.&nbsp;local simulation), and SQL immutability rules.</li>
+</ul>
+<hr>
+<p><em>Last updated: 2026-11-05</em><br>
+<em>Protocol Authority: NextMove Second-Origin Replication Charter (<code>62A0</code> / <code>62B0</code>)</em></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/dogukanerer\.github\.io\/research-lab");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../nextmove/evidence.html" class="pagination-link" aria-label="2. Evidence Explorer &amp; CIs">
+        <span class="nav-page-text">2. Evidence Explorer &amp; CIs</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Erer Research Lab — Independent Quantitative On-Chain Microstructure &amp; Replication Research. Lead: Doğukan Erer.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Strictly observational &amp; academic research. Not financial advice, trading signals, or asset endorsements.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="./site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

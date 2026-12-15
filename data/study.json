@@ -1,0 +1,94 @@
+{
+  "changes": "Selected seven complete UTC dates for BTC and ETH, retained TxCnt and AdrActCnt as integers and reshaped CSV to JSON.",
+  "collected": "2026-12-14T07:51:01Z",
+  "creator": "Coin Metrics, Inc",
+  "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "revision": "f1a36afb962731c387bb03982758ab0103063da5",
+  "rows": [
+    {
+      "AdrActCnt": 573855,
+      "TxCnt": 729353,
+      "asset": "btc",
+      "day": "2026-05-23"
+    },
+    {
+      "AdrActCnt": 820999,
+      "TxCnt": 2673568,
+      "asset": "eth",
+      "day": "2026-05-23"
+    },
+    {
+      "AdrActCnt": 671333,
+      "TxCnt": 713572,
+      "asset": "btc",
+      "day": "2026-05-22"
+    },
+    {
+      "AdrActCnt": 831264,
+      "TxCnt": 2311203,
+      "asset": "eth",
+      "day": "2026-05-22"
+    },
+    {
+      "AdrActCnt": 630942,
+      "TxCnt": 543303,
+      "asset": "btc",
+      "day": "2026-05-21"
+    },
+    {
+      "AdrActCnt": 813850,
+      "TxCnt": 2320690,
+      "asset": "eth",
+      "day": "2026-05-21"
+    },
+    {
+      "AdrActCnt": 648310,
+      "TxCnt": 666800,
+      "asset": "btc",
+      "day": "2026-05-20"
+    },
+    {
+      "AdrActCnt": 877720,
+      "TxCnt": 2086396,
+      "asset": "eth",
+      "day": "2026-05-20"
+    },
+    {
+      "AdrActCnt": 631608,
+      "TxCnt": 619635,
+      "asset": "btc",
+      "day": "2026-05-19"
+    },
+    {
+      "AdrActCnt": 927283,
+      "TxCnt": 1932741,
+      "asset": "eth",
+      "day": "2026-05-19"
+    },
+    {
+      "AdrActCnt": 639384,
+      "TxCnt": 603780,
+      "asset": "btc",
+      "day": "2026-05-18"
+    },
+    {
+      "AdrActCnt": 871538,
+      "TxCnt": 1824281,
+      "asset": "eth",
+      "day": "2026-05-18"
+    },
+    {
+      "AdrActCnt": 564015,
+      "TxCnt": 605327,
+      "asset": "btc",
+      "day": "2026-05-17"
+    },
+    {
+      "AdrActCnt": 842583,
+      "TxCnt": 1960969,
+      "asset": "eth",
+      "day": "2026-05-17"
+    }
+  ],
+  "source": "https://github.com/coinmetrics/data"
+}

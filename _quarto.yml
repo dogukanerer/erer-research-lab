@@ -1,0 +1,24 @@
+project:
+  type: website
+  render: [index.qmd, research.qmd, projects.qmd, notes.qmd, about.qmd]
+  resources: [registry.mjs, state.mjs, desk.mjs, period.mjs, pack.mjs, explorer.js, stats.mjs, events.mjs, supply.mjs, plot.mjs, site.js, data/latest.json, data/study.json]
+website:
+  favicon: mark.svg
+  title: Erer Research Lab
+  search: false
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - research.qmd
+      - projects.qmd
+      - notes.qmd
+      - about.qmd
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    include-in-header: header.html
+    toc: false
+    anchor-sections: false
+    page-layout: full

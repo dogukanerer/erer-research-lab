@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 335" role="img" aria-labelledby="title desc">
+<title id="title">PONS OOS | Median simple forward returns</title>
+<desc id="desc">All treatment and control medians are negative. The point difference between groups is statistically inconclusive.</desc>
+<rect width="850" height="335" fill="white"/>
+<text x="25" y="34" fill="#10243d" font-family="Arial,sans-serif" font-size="20" font-weight="bold">PONS OOS | Median simple forward returns</text>
+<line x1="110" x2="800" y1="260.00" y2="260.00" stroke="#dce5ef" stroke-width="1"/>
+<text x="96" y="264.00" text-anchor="end" fill="#34475c" font-family="Arial,sans-serif" font-size="12">-70%</text>
+<line x1="110" x2="800" y1="213.75" y2="213.75" stroke="#dce5ef" stroke-width="1"/>
+<text x="96" y="217.75" text-anchor="end" fill="#34475c" font-family="Arial,sans-serif" font-size="12">-52%</text>
+<line x1="110" x2="800" y1="167.50" y2="167.50" stroke="#dce5ef" stroke-width="1"/>
+<text x="96" y="171.50" text-anchor="end" fill="#34475c" font-family="Arial,sans-serif" font-size="12">-35%</text>
+<line x1="110" x2="800" y1="121.25" y2="121.25" stroke="#dce5ef" stroke-width="1"/>
+<text x="96" y="125.25" text-anchor="end" fill="#34475c" font-family="Arial,sans-serif" font-size="12">-18%</text>
+<line x1="110" x2="800" y1="75.00" y2="75.00" stroke="#dce5ef" stroke-width="1"/>
+<text x="96" y="79.00" text-anchor="end" fill="#34475c" font-family="Arial,sans-serif" font-size="12">+0%</text>
+<rect x="163" y="75.00" width="42" height="108.15" fill="#2563eb"/>
+<text x="184" y="198.15" text-anchor="middle" fill="#10243d" font-family="Arial,sans-serif" font-size="12">-40.9%</text>
+<rect x="215" y="75.00" width="42" height="124.54" fill="#c2410c"/>
+<text x="236" y="214.54" text-anchor="middle" fill="#10243d" font-family="Arial,sans-serif" font-size="12">-47.1%</text>
+<text x="210" y="284" text-anchor="middle" fill="#10243d" font-family="Arial,sans-serif" font-size="13">1H</text>
+<rect x="383" y="75.00" width="42" height="117.57" fill="#2563eb"/>
+<text x="404" y="207.57" text-anchor="middle" fill="#10243d" font-family="Arial,sans-serif" font-size="12">-44.5%</text>
+<rect x="435" y="75.00" width="42" height="126.65" fill="#c2410c"/>
+<text x="456" y="216.65" text-anchor="middle" fill="#10243d" font-family="Arial,sans-serif" font-size="12">-47.9%</text>
+<text x="430" y="284" text-anchor="middle" fill="#10243d" font-family="Arial,sans-serif" font-size="13">6H</text>
+<rect x="603" y="75.00" width="42" height="141.74" fill="#2563eb"/>
+<text x="624" y="231.74" text-anchor="middle" fill="#10243d" font-family="Arial,sans-serif" font-size="12">-53.6%</text>
+<rect x="655" y="75.00" width="42" height="149.60" fill="#c2410c"/>
+<text x="676" y="239.60" text-anchor="middle" fill="#10243d" font-family="Arial,sans-serif" font-size="12">-56.6%</text>
+<text x="650" y="284" text-anchor="middle" fill="#10243d" font-family="Arial,sans-serif" font-size="13">24H</text>
+<rect x="210" y="303" width="12" height="12" fill="#2563eb"/>
+<text x="228" y="313" fill="#10243d" font-family="Arial,sans-serif" font-size="12">Treatment</text>
+<rect x="490" y="303" width="12" height="12" fill="#c2410c"/>
+<text x="508" y="313" fill="#10243d" font-family="Arial,sans-serif" font-size="12">Control</text>
+</svg>

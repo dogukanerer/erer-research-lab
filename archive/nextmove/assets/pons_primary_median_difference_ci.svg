@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 340" role="img" aria-labelledby="title desc">
+<title id="title">PONS OOS | Median-return difference vs. zero</title>
+<desc id="desc">All three primary bootstrap 95% confidence intervals cross zero; error bars are CIs on between-arm median differences.</desc>
+<rect width="850" height="340" fill="white"/>
+<text x="25" y="34" fill="#10243d" font-family="Arial,sans-serif" font-size="20" font-weight="bold">PONS OOS | Median-return difference vs. zero</text>
+<line x1="444.27" x2="444.27" y1="74" y2="265" stroke="#27384e" stroke-dasharray="5 4"/>
+<text x="108" y="105" text-anchor="end" font-family="Arial,sans-serif" font-size="16" fill="#10243d">1H</text>
+<line x1="314.83" x2="678.50" y1="100" y2="100" stroke="#2563eb" stroke-width="4"/>
+<line x1="314.83" x2="314.83" y1="90" y2="110" stroke="#2563eb" stroke-width="3"/>
+<line x1="678.50" x2="678.50" y1="90" y2="110" stroke="#2563eb" stroke-width="3"/>
+<circle cx="496.27" cy="100" r="6" fill="#c2410c"/>
+<text x="496.27" y="84" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#10243d">+6.2 pp</text>
+<text x="108" y="172" text-anchor="end" font-family="Arial,sans-serif" font-size="16" fill="#10243d">6H</text>
+<line x1="187.68" x2="737.42" y1="167" y2="167" stroke="#2563eb" stroke-width="4"/>
+<line x1="187.68" x2="187.68" y1="157" y2="177" stroke="#2563eb" stroke-width="3"/>
+<line x1="737.42" x2="737.42" y1="157" y2="177" stroke="#2563eb" stroke-width="3"/>
+<circle cx="473.07" cy="167" r="6" fill="#c2410c"/>
+<text x="473.07" y="151" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#10243d">+3.4 pp</text>
+<text x="108" y="239" text-anchor="end" font-family="Arial,sans-serif" font-size="16" fill="#10243d">24H</text>
+<line x1="173.54" x2="761.46" y1="234" y2="234" stroke="#2563eb" stroke-width="4"/>
+<line x1="173.54" x2="173.54" y1="224" y2="244" stroke="#2563eb" stroke-width="3"/>
+<line x1="761.46" x2="761.46" y1="224" y2="244" stroke="#2563eb" stroke-width="3"/>
+<circle cx="469.22" cy="234" r="6" fill="#c2410c"/>
+<text x="469.22" y="218" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#10243d">+3.0 pp</text>
+<text x="140" y="301" fill="#34475c" font-family="Arial,sans-serif" font-size="13">Error bars: 95% bootstrap CI; dotted line: no difference (0 pp)</text>
+</svg>

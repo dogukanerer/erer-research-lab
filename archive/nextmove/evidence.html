@@ -1,0 +1,1919 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-10-19">
+<meta name="description" content="Interactive PONS 61J0 out-of-sample empirical explorer, absolute treatment and control median returns, 10,000-replicate bootstrap confidence intervals, robustness checks, and methodological limitations.">
+
+<title>Evidence &amp; Limitations – Erer Research Lab</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="./site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="./site_libs/quarto-nav/headroom.min.js"></script>
+<script src="./site_libs/clipboard/clipboard.min.js"></script>
+<script src="./site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="./site_libs/quarto-search/fuse.min.js"></script>
+<script src="./site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../nextmove/methodology.html" rel="next">
+<link href="../nextmove/index.html" rel="prev">
+<link href="../nextmove/assets/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="./site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="./site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="./site_libs/quarto-html/popper.min.js"></script>
+<script src="./site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="./site_libs/quarto-html/anchor.min.js"></script>
+<link href="./site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="./site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="./site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="./site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="./site_libs/bootstrap/bootstrap-5761cafa55920ddedffa83b74af88b0b.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  
+  
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="./styles.css">
+<meta property="og:title" content="Evidence &amp; Limitations – Erer Research Lab">
+<meta property="og:description" content="Interactive PONS 61J0 out-of-sample empirical explorer, absolute treatment and control median returns, 10,000-replicate bootstrap confidence intervals, robustness checks, and methodological limitations.">
+<meta property="og:image" content="https://dogukanerer.github.io/research-lab/nextmove/assets/pons_primary_exit_coverage.svg">
+<meta property="og:site_name" content="Erer Research Lab">
+<meta property="og:locale" content="en_US">
+<meta property="og:image:alt" content="Grouped bars showing usable exit coverage declining with horizon for both arms (72.1% vs 79.2% at 1H, 49.0% vs 51.7% at 6H, 40.6% vs 44.2% at 24H). Coverage differs by arm and observation time.">
+</head>
+
+<body class="nav-sidebar docked nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../index.html">
+    <span class="navbar-title">Erer Research Lab</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../nextmove/index.html" aria-current="page"> 
+<span class="menu-text">NextMove</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../nextmove/evidence.html"> 
+<span class="menu-text">Evidence Explorer</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-protocol--audit" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Protocol &amp; Audit</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-protocol--audit">    
+        <li>
+    <a class="dropdown-item" href="../nextmove/methodology.html">
+ <span class="dropdown-text">Methodology &amp; Attribution (62B0–62B5)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../nextmove/replication.html">
+ <span class="dropdown-text">Replication Gate Audit (62B2A HOLD)</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../nextmove/governance.html">
+ <span class="dropdown-text">Research Governance &amp; Risk Register</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lab-studies" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Lab Studies</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lab-studies">    
+        <li>
+    <a class="dropdown-item" href="../research.html">
+ <span class="dropdown-text">Research</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../projects.html">
+ <span class="dropdown-text">Projects</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="../notes.html">
+ <span class="dropdown-text">Engineering &amp; SQL Lab Notes</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+  <nav class="quarto-secondary-nav">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../nextmove/evidence.html">2. Evidence Explorer &amp; CIs</a></li></ol></nav>
+        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto">
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../nextmove/index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">1. Study Overview</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../nextmove/evidence.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">2. Evidence Explorer &amp; CIs</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../nextmove/methodology.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">3. Methodology &amp; Protocol</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../nextmove/replication.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">4. Replication Audit (62B2A)</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../nextmove/governance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">5. Research Governance</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#overview" id="toc-overview" class="nav-link active" data-scroll-target="#overview">Overview</a></li>
+  <li><a href="#primary-pons-out-of-sample-results-frozen-scope" id="toc-primary-pons-out-of-sample-results-frozen-scope" class="nav-link" data-scroll-target="#primary-pons-out-of-sample-results-frozen-scope">Primary PONS out-of-sample results — frozen scope</a>
+  <ul class="collapse">
+  <li><a href="#primary-severe-downside-le--90-rates-and-all-nine-primary-95-bootstrap-confidence-intervals" id="toc-primary-severe-downside-le--90-rates-and-all-nine-primary-95-bootstrap-confidence-intervals" class="nav-link" data-scroll-target="#primary-severe-downside-le--90-rates-and-all-nine-primary-95-bootstrap-confidence-intervals">Primary severe-downside (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mi>−</mi><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\le -90\%</annotation></semantics></math>) rates and all nine primary 95% bootstrap confidence intervals</a></li>
+  <li><a href="#visual-summaries" id="toc-visual-summaries" class="nav-link" data-scroll-target="#visual-summaries">Visual summaries</a></li>
+  <li><a href="#sensitivity-result-must-not-override-primary-inference" id="toc-sensitivity-result-must-not-override-primary-inference" class="nav-link" data-scroll-target="#sensitivity-result-must-not-override-primary-inference">Sensitivity result must not override primary inference</a></li>
+  <li><a href="#evidence-provenance-and-verification-status" id="toc-evidence-provenance-and-verification-status" class="nav-link" data-scroll-target="#evidence-provenance-and-verification-status">Evidence provenance and verification status</a></li>
+  </ul></li>
+  <li><a href="#scope-provenance-and-research-status" id="toc-scope-provenance-and-research-status" class="nav-link" data-scroll-target="#scope-provenance-and-research-status">Scope, provenance, and research status</a></li>
+  <li><a href="#robustness-sensitivity-7d-descriptive-checks" id="toc-robustness-sensitivity-7d-descriptive-checks" class="nav-link" data-scroll-target="#robustness-sensitivity-7d-descriptive-checks">3. Robustness, Sensitivity &amp; 7D Descriptive Checks</a>
+  <ul class="collapse">
+  <li><a href="#a.-median-return-exit-coverage-across-robustness-and-descriptive-families" id="toc-a.-median-return-exit-coverage-across-robustness-and-descriptive-families" class="nav-link" data-scroll-target="#a.-median-return-exit-coverage-across-robustness-and-descriptive-families">A. Median Return &amp; Exit Coverage Across Robustness and Descriptive Families</a></li>
+  <li><a href="#b.-severe-downside-le--90-coverage-confidence-intervals-in-robustness-checks" id="toc-b.-severe-downside-le--90-coverage-confidence-intervals-in-robustness-checks" class="nav-link" data-scroll-target="#b.-severe-downside-le--90-coverage-confidence-intervals-in-robustness-checks">B. Severe Downside (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mi>−</mi><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\le -90\%</annotation></semantics></math>) &amp; Coverage Confidence Intervals in Robustness Checks</a></li>
+  </ul></li>
+  <li><a href="#evidence-traceability-provenance-ledger" id="toc-evidence-traceability-provenance-ledger" class="nav-link" data-scroll-target="#evidence-traceability-provenance-ledger">4. Evidence Traceability &amp; Provenance Ledger</a></li>
+  <li><a href="#explicit-scientific-statistical-limitations" id="toc-explicit-scientific-statistical-limitations" class="nav-link" data-scroll-target="#explicit-scientific-statistical-limitations">5. Explicit Scientific &amp; Statistical Limitations</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Evidence &amp; Limitations</h1>
+<p class="subtitle lead">Interactive PONS 61J0 Explorer, canonical out-of-sample tables, bootstrap CIs, and provenance receipts</p>
+</div>
+
+<div>
+  <div class="description">
+    Interactive PONS 61J0 out-of-sample empirical explorer, absolute treatment and control median returns, 10,000-replicate bootstrap confidence intervals, robustness checks, and methodological limitations.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">October 19, 2026</p>
+    </div>
+  </div>
+  
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">November 5, 2026</p>
+    </div>
+  </div>
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="breadcrumb-nav">
+<p><a href="../index.html">Erer Research Lab</a> › <a href="../nextmove/index.html">NextMove</a> › <strong>Evidence &amp; Limitations</strong></p>
+</div>
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>This document presents the canonical empirical findings from the Primary Origin Null Study (PONS), locked under protocol stage <code>61J0</code> (<code>NEXTMOVE_PONS_OOS_EVIDENCE_SYNTHESIS_V1</code>). All figures, cards, and interactive views are driven directly from verified frozen evidence artifacts (<code>61j0_pons_oos_canonical_evidence_synthesis.csv</code> and <code>nextmove/data/pons_61j0_public_manifest.json</code>) without post-hoc adjustment.</p>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Critical Scientific Finding: Inconclusive Primary Evidence &amp; Negative Absolute Returns
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Across all primary out-of-sample comparisons (<code>PRIMARY_CORE_MAIN</code>): 1. <strong>Both treatment and control cohorts experienced severe negative median returns</strong> (between <strong>-40.92%</strong> and <strong>-56.61%</strong>). 2. <strong>Every single primary 95% bootstrap confidence interval (9 of 9) contains zero.</strong> 3. The slight relative outperformance observed in median point estimates (+6.20 pp at 1H, +3.43 pp at 6H, +2.98 pp at 24H) is <strong>statistically indistinguishable from zero</strong> and occurs within a deeply negative return regime. NextMove has <strong>not</strong> established a profitable trading strategy.</p>
+</div>
+</div>
+<hr>
+<section id="evidence-explorer" class="evidence-explorer" data-evidence-explorer="true" aria-labelledby="explorer-heading">
+  <div class="explorer-header">
+    <div class="explorer-title-group">
+      <div class="card-eyebrow">Interactive Empirical Explorer • Single-Source Manifest (61J0)</div>
+      <h3 id="explorer-heading" class="anchored">PONS Out-of-Sample Return, Coverage &amp; Bootstrap CI Explorer</h3>
+      <p>Inspect frozen treatment vs. control outcomes across horizons (1H, 6H, 24H, 7D) and sensitivity families. Every chart, card, and table cell reads from the verified <code>61J0</code> manifest.</p>
+    </div>
+    <div>
+      <span class="status-pill status-pill-pass" id="explorer-role-badge">Confirmatory Primary OOS</span>
+      <span class="status-pill status-pill-locked">9 / 9 Primary CIs Cross Zero</span>
+    </div>
+  </div>
+
+  <div class="explorer-controls" role="toolbar" aria-label="Evidence Explorer Controls">
+    <div class="control-group" role="group" aria-label="Select Evaluation Horizon">
+      <span class="control-label">Horizon:</span>
+      <button type="button" class="explorer-btn" data-horizon="1H" aria-pressed="true">1H (3,600s)</button>
+      <button type="button" class="explorer-btn" data-horizon="6H" aria-pressed="false">6H (21,600s)</button>
+      <button type="button" class="explorer-btn" data-horizon="24H" aria-pressed="false">24H (86,400s)</button>
+      <button type="button" class="explorer-btn" data-horizon="7D" aria-pressed="false">7D Descriptive</button>
+    </div>
+
+    <div class="control-group" role="group" aria-label="Select Evidence Family">
+      <span class="control-label">Scope / Family:</span>
+      <button type="button" class="explorer-btn" data-family="PRIMARY_CORE_MAIN" aria-pressed="true">Primary Core (5m Exit)</button>
+      <button type="button" class="explorer-btn" data-family="LIQUIDITY_SENSITIVITY" aria-pressed="false">Liquidity Sensitivity (30m)</button>
+      <button type="button" class="explorer-btn" data-family="SIGNAL_SCOPE_SENSITIVITY" aria-pressed="false">Signal Sensitivity (6h)</button>
+    </div>
+
+    <div class="control-group" role="group" aria-label="Switch Display Mode">
+      <span class="control-label">View:</span>
+      <button type="button" class="explorer-btn" data-view="chart" aria-pressed="true">Chart &amp; CI View</button>
+      <button type="button" class="explorer-btn" data-view="table" aria-pressed="false">Accessible Data Table</button>
+    </div>
+  </div>
+
+  <!-- Live KPI Readout Cards -->
+  <div class="explorer-kpi-grid" aria-live="polite">
+    <div class="explorer-kpi-card highlight-warn">
+      <div class="kpi-label">Median Simple Forward Return</div>
+      <div class="kpi-value" id="kpi-median-arms">-40.92% vs -47.12%</div>
+      <div class="kpi-sub" id="kpi-median-sub">Treatment (Early Net-Buy) vs. Control (Structural). <strong>Both cohorts negative.</strong></div>
+    </div>
+
+    <div class="explorer-kpi-card highlight-null">
+      <div class="kpi-label">Between-Arm Median Diff &amp; 95% CI</div>
+      <div class="kpi-value" id="kpi-median-diff">+6.20 pp</div>
+      <div class="kpi-sub" id="kpi-median-ci">95% CI: <code>[-15.44 pp, +27.93 pp]</code> • <strong id="kpi-median-zero">CI_CONTAINS_ZERO</strong></div>
+    </div>
+
+    <div class="explorer-kpi-card">
+      <div class="kpi-label">Usable DEX Exit Coverage</div>
+      <div class="kpi-value" id="kpi-coverage-arms">72.09% vs 79.17%</div>
+      <div class="kpi-sub" id="kpi-coverage-ci">Delta: <code>-7.07 pp</code> • 95% CI: <code>[-15.89 pp, +1.98 pp]</code> (Contains Zero)</div>
+    </div>
+
+    <div class="explorer-kpi-card">
+      <div class="kpi-label">Severe Downside (≤ -90% Loss)</div>
+      <div class="kpi-value" id="kpi-severe-arms">10.75% vs 11.58%</div>
+      <div class="kpi-sub" id="kpi-severe-ci">Delta: <code>-0.83 pp</code> • 95% CI: <code>[-8.67 pp, +6.83 pp]</code> (Contains Zero)</div>
+    </div>
+  </div>
+
+  <!-- Dynamic Scientific Interpretation Banner -->
+  <div id="explorer-interpretation-banner" class="callout callout-style-default callout-warning callout-titled" style="margin-top:0;margin-bottom:1rem;padding:0.75rem 1rem;background:#fffbeb;border-left:4px solid #b45309;">
+    <div style="font-size:0.88rem;color:#78350f;" id="explorer-interpretation-text">
+      <strong>Scientific Interpretation (PRIMARY_CORE_MAIN • 1H):</strong> Both treatment (-40.92%) and control (-47.12%) medians are sharply negative. While treatment median loss is 6.20 percentage points smaller than control, the 10,000-iteration 95% bootstrap confidence interval (<code>[-15.44 pp, +27.93 pp]</code>) crosses zero. This does <strong>not</strong> establish a profitable trading edge or statistically significant outperformance.
+    </div>
+  </div>
+
+  <!-- Interactive SVG Chart View -->
+  <div id="explorer-chart-container" class="explorer-visual-panel">
+    <div class="explorer-svg-wrap" id="explorer-svg-mount" role="region" aria-label="Interactive PONS Comparison Chart">
+      <!-- Populated dynamically by inline script from verified manifest; static SVG fallback below -->
+    </div>
+    <div id="explorer-tooltip-readout" tabindex="0" role="status" aria-live="polite" style="margin-top:0.65rem;padding:0.55rem 0.8rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:6px;font-size:0.83rem;color:#1e293b;">
+      <strong>Keyboard / Touch Inspector:</strong> Focus or hover any bar or confidence interval marker above to inspect exact unrounded parameters and bootstrap bounds.
+    </div>
+  </div>
+
+  <!-- Accessible Data Table View (Toggleable, also shown if JS disabled) -->
+  <div id="explorer-table-container" class="explorer-visual-panel" style="display:none;">
+    <h4 id="explorer-table-title" style="margin-top:0;font-size:1rem;" class="anchored">Selected Evidence Family — Complete Horizon Table</h4>
+    
+<table class="caption-top table" aria-describedby="explorer-heading">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" scope="col">Family &amp; Window</th>
+<th data-quarto-table-cell-role="th" scope="col">Horizon</th>
+<th data-quarto-table-cell-role="th" scope="col">Treatment Median</th>
+<th data-quarto-table-cell-role="th" scope="col">Control Median</th>
+<th data-quarto-table-cell-role="th" scope="col">Median Diff (95% CI)</th>
+<th data-quarto-table-cell-role="th" scope="col">Treatment Coverage</th>
+<th data-quarto-table-cell-role="th" scope="col">Control Coverage</th>
+<th data-quarto-table-cell-role="th" scope="col">Coverage Diff (95% CI)</th>
+<th data-quarto-table-cell-role="th" scope="col">Severe ≤-90% (T vs C)</th>
+<th data-quarto-table-cell-role="th" scope="col">Severe Diff (95% CI)</th>
+</tr>
+</thead>
+<tbody id="explorer-table-body">
+<tr class="odd">
+<td><code>PRIMARY_CORE_MAIN</code> (5m)</td>
+<td><strong>1H</strong> (3,600s)</td>
+<td>-40.92%</td>
+<td>-47.12%</td>
+<td>+6.20 pp <code>[-15.44, +27.93]</code></td>
+<td>72.09%</td>
+<td>79.17%</td>
+<td>-7.07 pp <code>[-15.89, +1.98]</code></td>
+<td>10.75% vs 11.58%</td>
+<td>-0.83 pp <code>[-8.67, +6.83]</code></td>
+</tr>
+<tr class="even">
+<td><code>PRIMARY_CORE_MAIN</code> (5m)</td>
+<td><strong>6H</strong> (21,600s)</td>
+<td>-44.49%</td>
+<td>-47.92%</td>
+<td>+3.43 pp <code>[-30.60, +34.96]</code></td>
+<td>49.02%</td>
+<td>51.67%</td>
+<td>-2.65 pp <code>[-13.33, +8.14]</code></td>
+<td>17.60% vs 20.97%</td>
+<td>-3.37 pp <code>[-15.85, +8.57]</code></td>
+</tr>
+<tr class="odd">
+<td><code>PRIMARY_CORE_MAIN</code> (5m)</td>
+<td><strong>24H</strong> (86,400s)</td>
+<td>-53.63%</td>
+<td>-56.61%</td>
+<td>+2.98 pp <code>[-32.29, +37.83]</code></td>
+<td>40.55%</td>
+<td>44.17%</td>
+<td>-3.62 pp <code>[-14.31, +7.08]</code></td>
+<td>17.48% vs 20.75%</td>
+<td>-3.28 pp <code>[-16.57, +9.66]</code></td>
+</tr>
+</tbody>
+</table>
+
+  </div>
+
+  <noscript>
+    <div class="callout callout-note" style="padding:0.75rem 1rem;">
+      <strong>JavaScript Disabled — Static Fallback Active:</strong> Complete static PONS 61J0 tables and SVG charts are rendered directly below on this page.
+    </div>
+  </noscript>
+
+  <div class="explorer-footnote">
+    <span><strong>Protocol:</strong> <code>NEXTMOVE_PONS_OOS_EVIDENCE_SYNTHESIS_V1</code> • <strong>OOS Window:</strong> <code>2026-09-03</code> to <code>2026-09-21</code> UTC (exclusive) • <strong>Bootstrap:</strong> 10,000 reps (seed <code>20261003</code>)</span>
+    <span><strong>Denominator Policy:</strong> Raw integer wallet counts per horizon are unavailable in <code>61J0</code> CSV (never reverse-engineered).</span>
+  </div>
+
+  <!-- Embedded Evidence Receipt for 61J0 -->
+  <details class="evidence-receipt" data-evidence-receipt="61J0_PONS_OOS">
+    <summary>
+      <span>📋 Evidence Receipt: Stage 61J0 — PONS Out-of-Sample Canonical Synthesis</span>
+      <span class="status-pill status-pill-pass">Historical Validated Snapshot (SHA-256 Verified)</span>
+    </summary>
+    <div class="receipt-body">
+      <div class="receipt-grid">
+        <div class="receipt-field">
+          <span class="receipt-field-label">Study Name &amp; Version</span>
+          <span class="receipt-field-value">NextMove PONS OOS Synthesis (<code>NEXTMOVE_PONS_OOS_EVIDENCE_SYNTHESIS_V1</code>)</span>
+        </div>
+        <div class="receipt-field">
+          <span class="receipt-field-label">Source Artifact &amp; SHA-256</span>
+          <span class="receipt-field-value"><code>61j0_pons_oos_canonical_evidence_synthesis.csv</code> (<code>414c5b264c919287...</code>)</span>
+        </div>
+        <div class="receipt-field">
+          <span class="receipt-field-label">Validator Artifact &amp; SHA-256</span>
+          <span class="receipt-field-value"><code>61j0a_pons_oos_canonical_evidence_synthesis_validation.csv</code> (<code>7acc30bb50c8b343...</code>)</span>
+        </div>
+        <div class="receipt-field">
+          <span class="receipt-field-label">Observation Window</span>
+          <span class="receipt-field-value"><code>2026-09-03</code> to <code>2026-09-21</code> UTC exclusive (Origin: <code>PONS</code> on <code>robinhood</code> chain)</span>
+        </div>
+        <div class="receipt-field">
+          <span class="receipt-field-label">Metric &amp; Difference Definition</span>
+          <span class="receipt-field-value">Simple forward return median, usable exit coverage, severe downside (≤ -90%); <code>TREATMENT_ECONOMIC_CONFIRMED_MINUS_CONTROL_STRUCTURAL_ONLY</code></span>
+        </div>
+        <div class="receipt-field">
+          <span class="receipt-field-label">Validation Evidence Level</span>
+          <span class="receipt-field-value"><strong>Historical Frozen Snapshot</strong> (Local byte SHA-256 &amp; arithmetic verified; fresh Dune rerun not performed due to exhausted query budget)</span>
+        </div>
+        <div class="receipt-field">
+          <span class="receipt-field-label">Sample Size Denominators</span>
+          <span class="receipt-field-value"><strong>Unavailable in 61J0 CSV</strong> — Only floating-point coverage ratios are exported; integer wallet counts are never inferred.</span>
+        </div>
+        <div class="receipt-field">
+          <span class="receipt-field-label">Known Limitations</span>
+          <span class="receipt-field-value">Observational (non-causal); severe exit attrition by 24H/7D; pseudonymous addresses ≠ verified humans; second-origin replication halted at <code>62B2A</code>.</span>
+        </div>
+      </div>
+    </div>
+  </details>
+</section>
+
+<script id="pons-61j0-manifest-data" type="application/json">
+[
+  {"evidence_family":"PRIMARY_CORE_MAIN","evidence_role":"PRIMARY_OOS","evaluation_scope":"CORE","liquidity_window":"MAIN_5M","horizon_name":"1H","horizon_seconds":3600,"treatment_usable_exit_coverage":0.7209302325581395,"control_usable_exit_coverage":0.7916666666666666,"treatment_median_simple_forward_return":-0.4092291023023419,"control_median_simple_forward_return":-0.4712376014388535,"treatment_severe_downside_le_90_rate":0.10752688172043011,"control_severe_downside_le_90_rate":0.11578947368421053,"point_delta_usable_exit_coverage":-0.07073643410852715,"point_delta_median_simple_forward_return":0.06200849913651163,"point_delta_severe_downside_le_90_rate":-0.008262591963780416,"coverage_ci_95_lower":-0.1589147286821706,"coverage_ci_95_upper":0.019767441860465085,"median_ci_95_lower":-0.15436978035700838,"median_ci_95_upper":0.2793268913505802,"severe_ci_95_lower":-0.08665780141843972,"severe_ci_95_upper":0.06833036244800951,"bootstrap_ci_available":true,"coverage_ci_zero_relation":"CI_CONTAINS_ZERO","median_ci_zero_relation":"CI_CONTAINS_ZERO","severe_ci_zero_relation":"CI_CONTAINS_ZERO"},
+  {"evidence_family":"PRIMARY_CORE_MAIN","evidence_role":"PRIMARY_OOS","evaluation_scope":"CORE","liquidity_window":"MAIN_5M","horizon_name":"6H","horizon_seconds":21600,"treatment_usable_exit_coverage":0.49019607843137253,"control_usable_exit_coverage":0.5166666666666667,"treatment_median_simple_forward_return":-0.4448528936162699,"control_median_simple_forward_return":-0.479200239033276,"treatment_severe_downside_le_90_rate":0.176,"control_severe_downside_le_90_rate":0.20967741935483872,"point_delta_usable_exit_coverage":-0.02647058823529419,"point_delta_median_simple_forward_return":0.034347345417006125,"point_delta_severe_downside_le_90_rate":-0.03367741935483873,"coverage_ci_95_lower":-0.1333333333333333,"coverage_ci_95_upper":0.08138780804150453,"median_ci_95_lower":-0.3059962557880397,"median_ci_95_upper":0.3495854389798406,"severe_ci_95_lower":-0.15852713178294575,"severe_ci_95_upper":0.08571825507085301,"bootstrap_ci_available":true,"coverage_ci_zero_relation":"CI_CONTAINS_ZERO","median_ci_zero_relation":"CI_CONTAINS_ZERO","severe_ci_zero_relation":"CI_CONTAINS_ZERO"},
+  {"evidence_family":"PRIMARY_CORE_MAIN","evidence_role":"PRIMARY_OOS","evaluation_scope":"CORE","liquidity_window":"MAIN_5M","horizon_name":"24H","horizon_seconds":86400,"treatment_usable_exit_coverage":0.40551181102362205,"control_usable_exit_coverage":0.44166666666666665,"treatment_median_simple_forward_return":-0.5363029195186573,"control_median_simple_forward_return":-0.5660548927217469,"treatment_severe_downside_le_90_rate":0.17475728155339806,"control_severe_downside_le_90_rate":0.20754716981132076,"point_delta_usable_exit_coverage":-0.0361548556430446,"point_delta_median_simple_forward_return":0.029751973203089643,"point_delta_severe_downside_le_90_rate":-0.0327898882579227,"coverage_ci_95_lower":-0.14311023622047248,"coverage_ci_95_upper":0.07080052493438321,"median_ci_95_lower":-0.3228547399169881,"median_ci_95_upper":0.3782538551542193,"severe_ci_95_lower":-0.16571100917431192,"severe_ci_95_upper":0.09655172413793105,"bootstrap_ci_available":true,"coverage_ci_zero_relation":"CI_CONTAINS_ZERO","median_ci_zero_relation":"CI_CONTAINS_ZERO","severe_ci_zero_relation":"CI_CONTAINS_ZERO"},
+  {"evidence_family":"LIQUIDITY_SENSITIVITY","evidence_role":"ROBUSTNESS_SENSITIVITY","evaluation_scope":"CORE","liquidity_window":"EXTENDED_30M","horizon_name":"1H","horizon_seconds":3600,"treatment_usable_exit_coverage":0.8875968992248062,"control_usable_exit_coverage":0.8916666666666667,"treatment_median_simple_forward_return":-0.4444055215400763,"control_median_simple_forward_return":-0.48977484988780484,"treatment_severe_downside_le_90_rate":0.11353711790393013,"control_severe_downside_le_90_rate":0.1308411214953271,"point_delta_usable_exit_coverage":-0.0040697674418604946,"point_delta_median_simple_forward_return":0.045369328347728555,"point_delta_severe_downside_le_90_rate":-0.017304003591396958,"coverage_ci_95_lower":-0.0695736434108527,"coverage_ci_95_upper":0.06589147286821706,"median_ci_95_lower":-0.1353284130915126,"median_ci_95_upper":0.21119651077084234,"severe_ci_95_lower":-0.09531541771535278,"severe_ci_95_upper":0.05672616271675075,"bootstrap_ci_available":true,"coverage_ci_zero_relation":"CI_CONTAINS_ZERO","median_ci_zero_relation":"CI_CONTAINS_ZERO","severe_ci_zero_relation":"CI_CONTAINS_ZERO"},
+  {"evidence_family":"LIQUIDITY_SENSITIVITY","evidence_role":"ROBUSTNESS_SENSITIVITY","evaluation_scope":"CORE","liquidity_window":"EXTENDED_30M","horizon_name":"6H","horizon_seconds":21600,"treatment_usable_exit_coverage":0.7372549019607844,"control_usable_exit_coverage":0.725,"treatment_median_simple_forward_return":-0.5471829199844913,"control_median_simple_forward_return":-0.6449766402323289,"treatment_severe_downside_le_90_rate":0.19148936170212766,"control_severe_downside_le_90_rate":0.21839080459770116,"point_delta_usable_exit_coverage":0.012254901960784381,"point_delta_median_simple_forward_return":0.09779372024783761,"point_delta_severe_downside_le_90_rate":-0.026901442895573502,"coverage_ci_95_lower":-0.08294573643410852,"coverage_ci_95_upper":0.10882352941176465,"median_ci_95_lower":-0.09478286608785413,"median_ci_95_upper":0.24858215112554938,"severe_ci_95_lower":-0.13026359693026357,"severe_ci_95_upper":0.07229707525468287,"bootstrap_ci_available":true,"coverage_ci_zero_relation":"CI_CONTAINS_ZERO","median_ci_zero_relation":"CI_CONTAINS_ZERO","severe_ci_zero_relation":"CI_CONTAINS_ZERO"},
+  {"evidence_family":"LIQUIDITY_SENSITIVITY","evidence_role":"ROBUSTNESS_SENSITIVITY","evaluation_scope":"CORE","liquidity_window":"EXTENDED_30M","horizon_name":"24H","horizon_seconds":86400,"treatment_usable_exit_coverage":0.5866141732283464,"control_usable_exit_coverage":0.5833333333333334,"treatment_median_simple_forward_return":-0.5961043353057132,"control_median_simple_forward_return":-0.7569924320747394,"treatment_severe_downside_le_90_rate":0.21476510067114093,"control_severe_downside_le_90_rate":0.2714285714285714,"point_delta_usable_exit_coverage":0.0032808398950130435,"point_delta_median_simple_forward_return":0.16088809676902627,"point_delta_severe_downside_le_90_rate":-0.05666347075743047,"coverage_ci_95_lower":-0.1054018445322793,"coverage_ci_95_upper":0.1098039215686274,"median_ci_95_lower":-0.1320911966760573,"median_ci_95_upper":0.24361888752123506,"severe_ci_95_lower":-0.18074291300097753,"severe_ci_95_upper":0.0658322656942939,"bootstrap_ci_available":true,"coverage_ci_zero_relation":"CI_CONTAINS_ZERO","median_ci_zero_relation":"CI_CONTAINS_ZERO","severe_ci_zero_relation":"CI_CONTAINS_ZERO"},
+  {"evidence_family":"SIGNAL_SCOPE_SENSITIVITY","evidence_role":"ROBUSTNESS_SENSITIVITY","evaluation_scope":"SENSITIVITY_6H","liquidity_window":"MAIN_5M","horizon_name":"1H","horizon_seconds":3600,"treatment_usable_exit_coverage":0.7634408602150538,"control_usable_exit_coverage":0.7647058823529411,"treatment_median_simple_forward_return":-0.3267385176357803,"control_median_simple_forward_return":-0.3816547319146254,"treatment_severe_downside_le_90_rate":0.07981220657276995,"control_severe_downside_le_90_rate":0.038461538461538464,"point_delta_usable_exit_coverage":-0.0012650221378873727,"point_delta_median_simple_forward_return":0.05491621427884508,"point_delta_severe_downside_le_90_rate":0.04135066811123149,"coverage_ci_95_lower":-0.08839342188488297,"coverage_ci_95_upper":0.08889415981446336,"median_ci_95_lower":-0.11474935754856108,"median_ci_95_upper":0.2568872559953613,"severe_ci_95_lower":-0.010631229235880398,"severe_ci_95_upper":0.09212974603972843,"bootstrap_ci_available":true,"coverage_ci_zero_relation":"CI_CONTAINS_ZERO","median_ci_zero_relation":"CI_CONTAINS_ZERO","severe_ci_zero_relation":"CI_CONTAINS_ZERO"},
+  {"evidence_family":"SIGNAL_SCOPE_SENSITIVITY","evidence_role":"ROBUSTNESS_SENSITIVITY","evaluation_scope":"SENSITIVITY_6H","liquidity_window":"MAIN_5M","horizon_name":"6H","horizon_seconds":21600,"treatment_usable_exit_coverage":0.5289855072463768,"control_usable_exit_coverage":0.47058823529411764,"treatment_median_simple_forward_return":-0.5123575229683003,"control_median_simple_forward_return":-0.48150768699573104,"treatment_severe_downside_le_90_rate":0.14383561643835616,"control_severe_downside_le_90_rate":0.046875,"point_delta_usable_exit_coverage":0.05839727195225919,"point_delta_median_simple_forward_return":-0.03084983597256924,"point_delta_severe_downside_le_90_rate":0.09696061643835616,"coverage_ci_95_lower":-0.04245989304812836,"coverage_ci_95_upper":0.16138900815800777,"median_ci_95_lower":-0.2878788086853991,"median_ci_95_upper":0.15413025690963966,"severe_ci_95_lower":0.018014705882352933,"severe_ci_95_upper":0.17333333333333334,"bootstrap_ci_available":true,"coverage_ci_zero_relation":"CI_CONTAINS_ZERO","median_ci_zero_relation":"CI_CONTAINS_ZERO","severe_ci_zero_relation":"CI_ABOVE_ZERO"},
+  {"evidence_family":"SIGNAL_SCOPE_SENSITIVITY","evidence_role":"ROBUSTNESS_SENSITIVITY","evaluation_scope":"SENSITIVITY_6H","liquidity_window":"MAIN_5M","horizon_name":"24H","horizon_seconds":86400,"treatment_usable_exit_coverage":0.37454545454545457,"control_usable_exit_coverage":0.4264705882352941,"treatment_median_simple_forward_return":-0.4705881921513395,"control_median_simple_forward_return":-0.5388379026924595,"treatment_severe_downside_le_90_rate":0.14563106796116504,"control_severe_downside_le_90_rate":0.22413793103448276,"point_delta_usable_exit_coverage":-0.05192513368983953,"point_delta_median_simple_forward_return":0.06824971054111995,"point_delta_severe_downside_le_90_rate":-0.07850686307331772,"coverage_ci_95_lower":-0.15382777659800384,"coverage_ci_95_upper":0.04411764705882354,"median_ci_95_lower":-0.23705219339479933,"median_ci_95_upper":0.3202899211749958,"severe_ci_95_lower":-0.207942464040025,"severe_ci_95_upper":0.043859649122807015,"bootstrap_ci_available":true,"coverage_ci_zero_relation":"CI_CONTAINS_ZERO","median_ci_zero_relation":"CI_CONTAINS_ZERO","severe_ci_zero_relation":"CI_CONTAINS_ZERO"},
+  {"evidence_family":"DESCRIPTIVE_7D","evidence_role":"DESCRIPTIVE_ONLY","evaluation_scope":"CORE","liquidity_window":"MAIN_5M","horizon_name":"7D","horizon_seconds":604800,"treatment_usable_exit_coverage":0.11013215859030837,"control_usable_exit_coverage":0.07207207207207207,"treatment_median_simple_forward_return":-0.5104947897079283,"control_median_simple_forward_return":-0.18078465068077976,"treatment_severe_downside_le_90_rate":0.32,"control_severe_downside_le_90_rate":0.125,"point_delta_usable_exit_coverage":0.038060086518236294,"point_delta_median_simple_forward_return":-0.3297101390271485,"point_delta_severe_downside_le_90_rate":0.195,"coverage_ci_95_lower":null,"coverage_ci_95_upper":null,"median_ci_95_lower":null,"median_ci_95_upper":null,"severe_ci_95_lower":null,"severe_ci_95_upper":null,"bootstrap_ci_available":false,"coverage_ci_zero_relation":"NO_CI_DESCRIPTIVE_ONLY","median_ci_zero_relation":"NO_CI_DESCRIPTIVE_ONLY","severe_ci_zero_relation":"NO_CI_DESCRIPTIVE_ONLY"}
+]
+</script>
+
+<script>
+(function() {
+  const dataEl = document.getElementById('pons-61j0-manifest-data');
+  if (!dataEl) return;
+  const records = JSON.parse(dataEl.textContent);
+
+  let state = {
+    horizon: '1H',
+    family: 'PRIMARY_CORE_MAIN',
+    view: 'chart'
+  };
+
+  const fmtPct = (v) => (v === null || v === undefined) ? 'N/A' : (v * 100).toFixed(2) + '%';
+  const fmtPp = (v) => {
+    if (v === null || v === undefined) return 'N/A';
+    const pp = v * 100;
+    return (pp >= 0 ? '+' : '') + pp.toFixed(2) + ' pp';
+  };
+  const fmtCi = (lo, hi) => {
+    if (lo === null || hi === null || lo === undefined || hi === undefined) return 'Not computed (DESCRIPTIVE_ONLY)';
+    return '[' + fmtPp(lo) + ', ' + fmtPp(hi) + ']';
+  };
+
+  function getActiveRecord() {
+    if (state.horizon === '7D') {
+      return records.find(r => r.evidence_family === 'DESCRIPTIVE_7D' && r.horizon_name === '7D');
+    }
+    return records.find(r => r.evidence_family === state.family && r.horizon_name === state.horizon) || records[0];
+  }
+
+  function getFamilyRecords() {
+    if (state.horizon === '7D') {
+      return records.filter(r => r.evidence_family === 'PRIMARY_CORE_MAIN' || r.evidence_family === 'DESCRIPTIVE_7D');
+    }
+    return records.filter(r => r.evidence_family === state.family);
+  }
+
+  function renderChart(rec) {
+    const mount = document.getElementById('explorer-svg-mount');
+    if (!mount) return;
+    const tMed = rec.treatment_median_simple_forward_return * 100;
+    const cMed = rec.control_median_simple_forward_return * 100;
+    const tCov = rec.treatment_usable_exit_coverage * 100;
+    const cCov = rec.control_usable_exit_coverage * 100;
+    const tSev = rec.treatment_severe_downside_le_90_rate * 100;
+    const cSev = rec.control_severe_downside_le_90_rate * 100;
+
+    // Left panel: Bar comparison (-80% to +100% scale, zero line at y=135)
+    // Scale: 1% = 1.15px; y(0%) = 135; y(+100%) = 20; y(-80%) = 227
+    const yZero = 135;
+    const scaleY = 1.15;
+    const barRect = (valPct) => {
+      if (valPct >= 0) {
+        const h = Math.max(2, valPct * scaleY);
+        return { y: (yZero - h).toFixed(1), h: h.toFixed(1), labelY: (yZero - h - 7).toFixed(1) };
+      } else {
+        const h = Math.max(2, Math.abs(valPct) * scaleY);
+        return { y: yZero.toFixed(1), h: h.toFixed(1), labelY: (yZero + h + 14).toFixed(1) };
+      }
+    };
+
+    const bTMed = barRect(tMed);
+    const bCMed = barRect(cMed);
+    const bTCov = barRect(tCov);
+    const bCCov = barRect(cCov);
+    const bTSev = barRect(tSev);
+    const bCSev = barRect(cSev);
+
+    // Right panel: Difference & 95% Bootstrap CI vs Zero Line (x=635 is 0 pp, range -45 pp to +45 pp, 1 pp = 3.6px)
+    const xZero = 635;
+    const scaleX = 3.6;
+    const xPos = (pp) => Math.max(465, Math.min(805, xZero + pp * scaleX)).toFixed(1);
+
+    const diffRows = [
+      {
+        label: 'Median Return Diff',
+        delta: rec.point_delta_median_simple_forward_return * 100,
+        lo: rec.median_ci_95_lower !== null ? rec.median_ci_95_lower * 100 : null,
+        hi: rec.median_ci_95_upper !== null ? rec.median_ci_95_upper * 100 : null,
+        rel: rec.median_ci_zero_relation,
+        y: 85
+      },
+      {
+        label: 'Exit Coverage Diff',
+        delta: rec.point_delta_usable_exit_coverage * 100,
+        lo: rec.coverage_ci_95_lower !== null ? rec.coverage_ci_95_lower * 100 : null,
+        hi: rec.coverage_ci_95_upper !== null ? rec.coverage_ci_95_upper * 100 : null,
+        rel: rec.coverage_ci_zero_relation,
+        y: 145
+      },
+      {
+        label: 'Severe Tail (<= -90%) Diff',
+        delta: rec.point_delta_severe_downside_le_90_rate * 100,
+        lo: rec.severe_ci_95_lower !== null ? rec.severe_ci_95_lower * 100 : null,
+        hi: rec.severe_ci_95_upper !== null ? rec.severe_ci_95_upper * 100 : null,
+        rel: rec.severe_ci_zero_relation,
+        y: 205
+      }
+    ];
+
+    let ciSvg = '';
+    diffRows.forEach(row => {
+      const cx = xPos(row.delta);
+      const dLabel = (row.delta >= 0 ? '+' : '') + row.delta.toFixed(2) + ' pp';
+      if (row.lo !== null && row.hi !== null) {
+        const x1 = xPos(row.lo);
+        const x2 = xPos(row.hi);
+        const strokeColor = row.rel === 'CI_ABOVE_ZERO' ? '#b45309' : '#1d4ed8';
+        const tip = `${row.label} (${rec.horizon_name}): Point difference ${dLabel}, 95% bootstrap CI [${row.lo.toFixed(2)} pp, +${row.hi.toFixed(2)} pp] (${row.rel}).`;
+        ciSvg += `
+          <g class="svg-interactive-node" tabindex="0" role="img" aria-label="${tip}" data-tip="${tip}">
+            <text x="462" y="${row.y - 14}" font-family="sans-serif" font-size="11" font-weight="700" fill="#1e293b">${row.label}</text>
+            <line x1="${x1}" x2="${x2}" y1="${row.y}" y2="${row.y}" stroke="${strokeColor}" stroke-width="3.5"/>
+            <line x1="${x1}" x2="${x1}" y1="${row.y - 7}" y2="${row.y + 7}" stroke="${strokeColor}" stroke-width="2.5"/>
+            <line x1="${x2}" x2="${x2}" y1="${row.y - 7}" y2="${row.y + 7}" stroke="${strokeColor}" stroke-width="2.5"/>
+            <circle cx="${cx}" cy="${row.y}" r="5.5" fill="#c2410c" stroke="#ffffff" stroke-width="1.5"/>
+            <text x="${cx}" y="${row.y + 18}" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#0f172a">${dLabel} [${row.lo.toFixed(1)}, +${row.hi.toFixed(1)}]</text>
+          </g>
+        `;
+      } else {
+        const tip = `${row.label} (${rec.horizon_name}): Point difference ${dLabel}. Descriptive 7D horizon only; no confirmatory bootstrap CI computed due to 89-93% exit liquidity attrition.`;
+        ciSvg += `
+          <g class="svg-interactive-node" tabindex="0" role="img" aria-label="${tip}" data-tip="${tip}">
+            <text x="462" y="${row.y - 14}" font-family="sans-serif" font-size="11" font-weight="700" fill="#1e293b">${row.label}</text>
+            <circle cx="${cx}" cy="${row.y}" r="5.5" fill="#475569"/>
+            <text x="${cx}" y="${row.y + 18}" text-anchor="middle" font-family="monospace" font-size="11" fill="#475569">${dLabel} (Descriptive only — No CI)</text>
+          </g>
+        `;
+      }
+    });
+
+    const tipMed = `Median Simple Forward Return (${rec.horizon_name}, ${rec.evidence_family}): Treatment ${tMed.toFixed(2)}% vs Control ${cMed.toFixed(2)}%. Both arms experienced sharp median losses.`;
+    const tipCov = `Usable DEX Exit Coverage (${rec.horizon_name}, ${rec.evidence_family}): Treatment ${tCov.toFixed(2)}% vs Control ${cCov.toFixed(2)}%.`;
+    const tipSev = `Severe Downside <= -90% Rate (${rec.horizon_name}, ${rec.evidence_family}): Treatment ${tSev.toFixed(2)}% vs Control ${cSev.toFixed(2)}%.`;
+
+    mount.innerHTML = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 275" role="img" aria-label="PONS ${rec.horizon_name} (${rec.evidence_family}) Treatment vs Control and 95% Bootstrap CIs">
+        <rect width="830" height="275" fill="#ffffff"/>
+        <!-- Left Panel Title -->
+        <text x="18" y="22" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f172a">A. Cohort Levels (${rec.horizon_name} &bull; ${rec.liquidity_window})</text>
+        <!-- Left Panel Grid -->
+        <line x1="52" x2="415" y1="43" y2="43" stroke="#e2e8f0" stroke-width="1"/>
+        <text x="46" y="47" text-anchor="end" font-family="monospace" font-size="10" fill="#475569">+80%</text>
+        <line x1="52" x2="415" y1="89" y2="89" stroke="#e2e8f0" stroke-width="1"/>
+        <text x="46" y="93" text-anchor="end" font-family="monospace" font-size="10" fill="#475569">+40%</text>
+        <line x1="52" x2="415" y1="${yZero}" y2="${yZero}" stroke="#0f172a" stroke-width="1.5"/>
+        <text x="46" y="${yZero + 4}" text-anchor="end" font-family="monospace" font-size="10" font-weight="700" fill="#0f172a">0%</text>
+        <line x1="52" x2="415" y1="181" y2="181" stroke="#e2e8f0" stroke-width="1"/>
+        <text x="46" y="185" text-anchor="end" font-family="monospace" font-size="10" fill="#475569">-40%</text>
+        <line x1="52" x2="415" y1="227" y2="227" stroke="#e2e8f0" stroke-width="1"/>
+        <text x="46" y="231" text-anchor="end" font-family="monospace" font-size="10" fill="#475569">-80%</text>
+
+        <!-- Group 1: Median Return -->
+        <g class="svg-interactive-node" tabindex="0" data-tip="${tipMed}" style="cursor:pointer;">
+          <rect x="74" y="${bTMed.y}" width="32" height="${bTMed.h}" fill="#1d4ed8" rx="2"/>
+          <text x="90" y="${bTMed.labelY}" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#1d4ed8">${tMed.toFixed(1)}%</text>
+          <rect x="112" y="${bCMed.y}" width="32" height="${bCMed.h}" fill="#c2410c" rx="2"/>
+          <text x="128" y="${bCMed.labelY}" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#c2410c">${cMed.toFixed(1)}%</text>
+          <text x="109" y="248" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#0f172a">Median Return</text>
+        </g>
+
+        <!-- Group 2: Usable Exit Coverage -->
+        <g class="svg-interactive-node" tabindex="0" data-tip="${tipCov}" style="cursor:pointer;">
+          <rect x="196" y="${bTCov.y}" width="32" height="${bTCov.h}" fill="#1d4ed8" rx="2"/>
+          <text x="212" y="${bTCov.labelY}" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#1d4ed8">${tCov.toFixed(1)}%</text>
+          <rect x="234" y="${bCCov.y}" width="32" height="${bCCov.h}" fill="#c2410c" rx="2"/>
+          <text x="250" y="${bCCov.labelY}" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#c2410c">${cCov.toFixed(1)}%</text>
+          <text x="231" y="248" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#0f172a">Exit Coverage</text>
+        </g>
+
+        <!-- Group 3: Severe Downside <= -90% -->
+        <g class="svg-interactive-node" tabindex="0" data-tip="${tipSev}" style="cursor:pointer;">
+          <rect x="318" y="${bTSev.y}" width="32" height="${bTSev.h}" fill="#1d4ed8" rx="2"/>
+          <text x="334" y="${bTSev.labelY}" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#1d4ed8">${tSev.toFixed(1)}%</text>
+          <rect x="356" y="${bCSev.y}" width="32" height="${bCSev.h}" fill="#c2410c" rx="2"/>
+          <text x="372" y="${bCSev.labelY}" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#c2410c">${cSev.toFixed(1)}%</text>
+          <text x="353" y="248" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#0f172a">Severe (&le;-90%)</text>
+        </g>
+
+        <!-- Legend Left -->
+        <rect x="74" y="259" width="10" height="10" fill="#1d4ed8" rx="2"/>
+        <text x="88" y="268" font-family="sans-serif" font-size="11" fill="#0f172a">Treatment (Early Net-Buy)</text>
+        <rect x="242" y="259" width="10" height="10" fill="#c2410c" rx="2"/>
+        <text x="256" y="268" font-family="sans-serif" font-size="11" fill="#0f172a">Control (Structural)</text>
+
+        <!-- Divider -->
+        <line x1="438" x2="438" y1="15" y2="260" stroke="#cbd5e1" stroke-width="1"/>
+
+        <!-- Right Panel: Between-Arm Differences & 95% CIs -->
+        <text x="458" y="22" font-family="sans-serif" font-size="13" font-weight="700" fill="#0f172a">B. Between-Arm Difference &amp; 95% Bootstrap CI (vs. 0 pp)</text>
+        <line x1="465" x2="805" y1="238" y2="238" stroke="#cbd5e1" stroke-width="1"/>
+        <line x1="${xZero}" x2="${xZero}" y1="42" y2="238" stroke="#0f172a" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="${xZero}" y="38" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#0f172a">0.0 pp (Null)</text>
+        <text x="491" y="252" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">-40 pp</text>
+        <text x="563" y="252" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">-20 pp</text>
+        <text x="${xZero}" y="252" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#0f172a">0 pp</text>
+        <text x="707" y="252" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">+20 pp</text>
+        <text x="779" y="252" text-anchor="middle" font-family="monospace" font-size="10" fill="#475569">+40 pp</text>
+
+        ${ciSvg}
+      </svg>
+    `;
+
+    // Bind tooltip hover & keyboard focus events
+    const readout = document.getElementById('explorer-tooltip-readout');
+    mount.querySelectorAll('.svg-interactive-node').forEach(node => {
+      const showTip = () => {
+        const t = node.getAttribute('data-tip');
+        if (t && readout) {
+          readout.innerHTML = '<strong>Inspector Readout:</strong> ' + t;
+        }
+      };
+      node.addEventListener('mouseenter', showTip);
+      node.addEventListener('focus', showTip);
+      node.addEventListener('click', showTip);
+    });
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById('explorer-table-body');
+    const titleEl = document.getElementById('explorer-table-title');
+    if (!tbody) return;
+    const rows = getFamilyRecords();
+    if (titleEl) {
+      titleEl.textContent = state.horizon === '7D'
+        ? 'Primary Core (1H–24H) + Descriptive 7D Horizon Table'
+        : `Complete Horizon Data — ${state.family}`;
+    }
+    tbody.innerHTML = rows.map(r => {
+      const activeStyle = r.horizon_name === state.horizon ? 'style="background:#eff6ff;font-weight:600;"' : '';
+      return `<tr ${activeStyle}>
+        <td><code>${r.evidence_family}</code> (${r.liquidity_window})</td>
+        <td><strong>${r.horizon_name}</strong> (${r.horizon_seconds.toLocaleString()}s)</td>
+        <td>${fmtPct(r.treatment_median_simple_forward_return)}</td>
+        <td>${fmtPct(r.control_median_simple_forward_return)}</td>
+        <td>${fmtPp(r.point_delta_median_simple_forward_return)} <code>${fmtCi(r.median_ci_95_lower, r.median_ci_95_upper)}</code></td>
+        <td>${fmtPct(r.treatment_usable_exit_coverage)}</td>
+        <td>${fmtPct(r.control_usable_exit_coverage)}</td>
+        <td>${fmtPp(r.point_delta_usable_exit_coverage)} <code>${fmtCi(r.coverage_ci_95_lower, r.coverage_ci_95_upper)}</code></td>
+        <td>${fmtPct(r.treatment_severe_downside_le_90_rate)} vs ${fmtPct(r.control_severe_downside_le_90_rate)}</td>
+        <td>${fmtPp(r.point_delta_severe_downside_le_90_rate)} <code>${fmtCi(r.severe_ci_95_lower, r.severe_ci_95_upper)}</code></td>
+      </tr>`;
+    }).join('');
+  }
+
+  function updateUI() {
+    const rec = getActiveRecord();
+    if (!rec) return;
+
+    // Update buttons aria-pressed
+    document.querySelectorAll('#evidence-explorer [data-horizon]').forEach(btn => {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-horizon') === state.horizon ? 'true' : 'false');
+    });
+    document.querySelectorAll('#evidence-explorer [data-family]').forEach(btn => {
+      const is7D = state.horizon === '7D';
+      btn.disabled = is7D;
+      btn.style.opacity = is7D ? '0.55' : '1';
+      btn.setAttribute('aria-pressed', (!is7D && btn.getAttribute('data-family') === state.family) ? 'true' : 'false');
+    });
+    document.querySelectorAll('#evidence-explorer [data-view]').forEach(btn => {
+      btn.setAttribute('aria-pressed', btn.getAttribute('data-view') === state.view ? 'true' : 'false');
+    });
+
+    // Role badge
+    const roleBadge = document.getElementById('explorer-role-badge');
+    if (roleBadge) {
+      if (rec.evidence_family === 'PRIMARY_CORE_MAIN') {
+        roleBadge.textContent = 'Confirmatory Primary OOS';
+        roleBadge.className = 'status-pill status-pill-pass';
+      } else if (rec.evidence_family === 'DESCRIPTIVE_7D') {
+        roleBadge.textContent = 'Descriptive 7D Only (No CI)';
+        roleBadge.className = 'status-pill status-pill-hold';
+      } else {
+        roleBadge.textContent = 'Secondary Robustness Sensitivity';
+        roleBadge.className = 'status-pill status-pill-local';
+      }
+    }
+
+    // KPI Cards
+    document.getElementById('kpi-median-arms').textContent = `${fmtPct(rec.treatment_median_simple_forward_return)} vs ${fmtPct(rec.control_median_simple_forward_return)}`;
+    document.getElementById('kpi-median-diff').textContent = fmtPp(rec.point_delta_median_simple_forward_return);
+    document.getElementById('kpi-median-ci').innerHTML = `95% CI: <code>${fmtCi(rec.median_ci_95_lower, rec.median_ci_95_upper)}</code> &bull; <strong>${rec.median_ci_zero_relation}</strong>`;
+
+    document.getElementById('kpi-coverage-arms').textContent = `${fmtPct(rec.treatment_usable_exit_coverage)} vs ${fmtPct(rec.control_usable_exit_coverage)}`;
+    document.getElementById('kpi-coverage-ci').innerHTML = `Delta: <code>${fmtPp(rec.point_delta_usable_exit_coverage)}</code> &bull; 95% CI: <code>${fmtCi(rec.coverage_ci_95_lower, rec.coverage_ci_95_upper)}</code>`;
+
+    document.getElementById('kpi-severe-arms').textContent = `${fmtPct(rec.treatment_severe_downside_le_90_rate)} vs ${fmtPct(rec.control_severe_downside_le_90_rate)}`;
+    document.getElementById('kpi-severe-ci').innerHTML = `Delta: <code>${fmtPp(rec.point_delta_severe_downside_le_90_rate)}</code> &bull; 95% CI: <code>${fmtCi(rec.severe_ci_95_lower, rec.severe_ci_95_upper)}</code> (${rec.severe_ci_zero_relation})`;
+
+    // Interpretation banner
+    const bannerText = document.getElementById('explorer-interpretation-text');
+    if (bannerText) {
+      if (rec.evidence_family === 'DESCRIPTIVE_7D') {
+        bannerText.innerHTML = `<strong>Descriptive 7D Horizon Disclosure (<code>DESCRIPTIVE_7D</code>):</strong> By 7 days (604,800s), usable DEX exit coverage drops to <strong>11.01%</strong> (treatment) and <strong>7.21%</strong> (control), leaving ~90% of cohort positions without verified 5-minute exit liquidity. Observed medians (-51.05% vs -18.08%, delta -32.97 pp) are strictly descriptive (<code>NO_CI_DESCRIPTIVE_ONLY</code>).`;
+      } else if (rec.evidence_family === 'SIGNAL_SCOPE_SENSITIVITY' && rec.horizon_name === '6H') {
+        bannerText.innerHTML = `<strong>Secondary Robustness Caveat (<code>SIGNAL_SCOPE_SENSITIVITY</code> &bull; 6H):</strong> Under the 6H signal sensitivity window, the median return difference is negative (<code>-3.08 pp</code>, 95% CI <code>[-28.79 pp, +15.41 pp]</code> crossing zero), while the severe-downside (&le; -90%) difference is <code>+9.70 pp</code> with 95% CI <code>[+1.80 pp, +17.33 pp]</code> (<code>CI_ABOVE_ZERO</code> — indicating <em>higher</em> severe tail losses in treatment: 14.38% vs 4.69%). Under <code>PRIMARY_RESULT_REMAINS_PRIMARY__ROBUSTNESS_DOES_NOT_OVERRIDE</code>, secondary sensitivity results never override the inconclusive primary outcome.`;
+      } else {
+        bannerText.innerHTML = `<strong>Scientific Interpretation (<code>${rec.evidence_family}</code> &bull; ${rec.horizon_name}):</strong> Both treatment (${fmtPct(rec.treatment_median_simple_forward_return)}) and control (${fmtPct(rec.control_median_simple_forward_return)}) median returns are sharply negative. The between-arm median difference is <code>${fmtPp(rec.point_delta_median_simple_forward_return)}</code>, and its 95% bootstrap confidence interval <code>${fmtCi(rec.median_ci_95_lower, rec.median_ci_95_upper)}</code> crosses zero (<code>${rec.median_ci_zero_relation}</code>). No profitable trading strategy or statistically significant return advantage is established.`;
+      }
+    }
+
+    // View visibility
+    const chartContainer = document.getElementById('explorer-chart-container');
+    const tableContainer = document.getElementById('explorer-table-container');
+    if (chartContainer && tableContainer) {
+      chartContainer.style.display = state.view === 'chart' ? 'block' : 'none';
+      tableContainer.style.display = state.view === 'table' ? 'block' : 'none';
+    }
+
+    renderChart(rec);
+    renderTable();
+  }
+
+  document.querySelectorAll('#evidence-explorer [data-horizon]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.horizon = btn.getAttribute('data-horizon');
+      updateUI();
+    });
+  });
+
+  document.querySelectorAll('#evidence-explorer [data-family]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (state.horizon === '7D') state.horizon = '1H';
+      state.family = btn.getAttribute('data-family');
+      updateUI();
+    });
+  });
+
+  document.querySelectorAll('#evidence-explorer [data-view]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.view = btn.getAttribute('data-view');
+      updateUI();
+    });
+  });
+
+  updateUI();
+})();
+</script>
+<hr>
+</section>
+<section id="primary-pons-out-of-sample-results-frozen-scope" class="level2">
+<h2 class="anchored" data-anchor-id="primary-pons-out-of-sample-results-frozen-scope">Primary PONS out-of-sample results — frozen scope</h2>
+<p><strong>Source:</strong> <code>61J0_PONS_OOS_CANONICAL_EVIDENCE_SYNTHESIS</code>, <code>PRIMARY_CORE_MAIN</code>, <code>CORE</code>, <code>MAIN_5M</code>, origin <code>PONS</code>. <strong>OOS period:</strong> 2026-09-03 to 2026-09-21 (exclusive). These are historical user-supplied output files; local arithmetic and file integrity were checked, but an independent rerun from the original Dune source was not performed.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Horizon</th>
+<th style="text-align: right;">Treatment median</th>
+<th style="text-align: right;">Control median</th>
+<th style="text-align: right;">Median difference</th>
+<th style="text-align: left;">Difference 95% bootstrap CI</th>
+<th style="text-align: right;">Treatment exit coverage</th>
+<th style="text-align: right;">Control exit coverage</th>
+<th style="text-align: right;">Coverage point delta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1H (<code>3,600s</code>)</td>
+<td style="text-align: right;">-40.92%</td>
+<td style="text-align: right;">-47.12%</td>
+<td style="text-align: right;">+6.20 pp</td>
+<td style="text-align: left;"><code>[-15.44 pp, +27.93 pp]</code></td>
+<td style="text-align: right;">72.09%</td>
+<td style="text-align: right;">79.17%</td>
+<td style="text-align: right;">-7.07 pp</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6H (<code>21,600s</code>)</td>
+<td style="text-align: right;">-44.49%</td>
+<td style="text-align: right;">-47.92%</td>
+<td style="text-align: right;">+3.43 pp</td>
+<td style="text-align: left;"><code>[-30.60 pp, +34.96 pp]</code></td>
+<td style="text-align: right;">49.02%</td>
+<td style="text-align: right;">51.67%</td>
+<td style="text-align: right;">-2.65 pp</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">24H (<code>86,400s</code>)</td>
+<td style="text-align: right;">-53.63%</td>
+<td style="text-align: right;">-56.61%</td>
+<td style="text-align: right;">+2.98 pp</td>
+<td style="text-align: left;"><code>[-32.29 pp, +37.83 pp]</code></td>
+<td style="text-align: right;">40.55%</td>
+<td style="text-align: right;">44.17%</td>
+<td style="text-align: right;">-3.62 pp</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>No demonstrated positive trading edge
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Both arms have negative median simple forward returns at every primary horizon. The positive <em>between-arm</em> median point differences do <strong>not</strong> mean positive returns. All nine primary bootstrap 95% intervals (three horizons × coverage, median-return difference, and severe-downside difference) contain zero. This is an observational, noncausal and statistically inconclusive comparison.</p>
+</div>
+</div>
+<section id="primary-severe-downside-le--90-rates-and-all-nine-primary-95-bootstrap-confidence-intervals" class="level3">
+<h3 class="anchored" data-anchor-id="primary-severe-downside-le--90-rates-and-all-nine-primary-95-bootstrap-confidence-intervals">Primary severe-downside (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mi>−</mi><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\le -90\%</annotation></semantics></math>) rates and all nine primary 95% bootstrap confidence intervals</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+<col style="width: 12%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Horizon</th>
+<th style="text-align: right;">Treatment severe downside (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mi>−</mi><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\le -90\%</annotation></semantics></math>)</th>
+<th style="text-align: right;">Control severe downside (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mi>−</mi><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\le -90\%</annotation></semantics></math>)</th>
+<th style="text-align: right;">Severe-downside point delta</th>
+<th style="text-align: left;">Coverage difference 95% CI</th>
+<th style="text-align: left;">Median-return difference 95% CI</th>
+<th style="text-align: left;">Severe-downside difference 95% CI</th>
+<th style="text-align: left;">CI relation to zero</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1H</td>
+<td style="text-align: right;">10.75%</td>
+<td style="text-align: right;">11.58%</td>
+<td style="text-align: right;">-0.83 pp</td>
+<td style="text-align: left;"><code>[-15.89 pp, +1.98 pp]</code></td>
+<td style="text-align: left;"><code>[-15.44 pp, +27.93 pp]</code></td>
+<td style="text-align: left;"><code>[-8.67 pp, +6.83 pp]</code></td>
+<td style="text-align: left;">All 3 contain zero (<code>CI_CONTAINS_ZERO</code>)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">6H</td>
+<td style="text-align: right;">17.60%</td>
+<td style="text-align: right;">20.97%</td>
+<td style="text-align: right;">-3.37 pp</td>
+<td style="text-align: left;"><code>[-13.33 pp, +8.14 pp]</code></td>
+<td style="text-align: left;"><code>[-30.60 pp, +34.96 pp]</code></td>
+<td style="text-align: left;"><code>[-15.85 pp, +8.57 pp]</code></td>
+<td style="text-align: left;">All 3 contain zero (<code>CI_CONTAINS_ZERO</code>)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">24H</td>
+<td style="text-align: right;">17.48%</td>
+<td style="text-align: right;">20.75%</td>
+<td style="text-align: right;">-3.28 pp</td>
+<td style="text-align: left;"><code>[-14.31 pp, +7.08 pp]</code></td>
+<td style="text-align: left;"><code>[-32.29 pp, +37.83 pp]</code></td>
+<td style="text-align: left;"><code>[-16.57 pp, +9.66 pp]</code></td>
+<td style="text-align: left;">All 3 contain zero (<code>CI_CONTAINS_ZERO</code>)</td>
+</tr>
+</tbody>
+</table>
+<p>Bootstrap protocol: 10,000 iterations (<code>bootstrap_replicates = 10000</code>), token-level stratified resampling within arms, seed <code>20261003</code>, 95% order-statistic intervals (<code>ci_lower_order_rank = 250</code>, <code>ci_upper_order_rank = 9750</code>). Difference definition: <code>TREATMENT_ECONOMIC_CONFIRMED_MINUS_CONTROL_STRUCTURAL_ONLY</code>. The CIs shown apply to <em>between-arm differences</em>; they are not confidence intervals for each individual arm median.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Sample sizes and denominators
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The 61J0 synthesis CSV includes coverage rates (<code>treatment_usable_exit_coverage</code>, <code>control_usable_exit_coverage</code>) but not the raw integer wallet count denominators per horizon. Those integer counts are deliberately <strong>not inferred or reverse-engineered from floating-point ratios</strong>. They must be linked from an authoritative, verified cohort-count output before being published.</p>
+</div>
+</div>
+</section>
+<section id="visual-summaries" class="level3">
+<h3 class="anchored" data-anchor-id="visual-summaries">Visual summaries</h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/pons_primary_median_returns.svg" class="img-fluid figure-img" alt="Grouped bars at 1H, 6H and 24H showing both treatment and control median returns below zero (-40.9% vs -47.1% at 1H, -44.5% vs -47.9% at 6H, -53.6% vs -56.6% at 24H). The treatment group is less negative, but this does not establish an advantage."></p>
+<figcaption>PONS OOS treatment and control median simple forward returns, all negative</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/pons_primary_exit_coverage.svg" class="img-fluid figure-img" alt="Grouped bars showing usable exit coverage declining with horizon for both arms (72.1% vs 79.2% at 1H, 49.0% vs 51.7% at 6H, 40.6% vs 44.2% at 24H). Coverage differs by arm and observation time."></p>
+<figcaption>PONS OOS treatment and control usable exit coverage</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="assets/pons_primary_median_difference_ci.svg" class="img-fluid figure-img" alt="At 1H (+6.2 pp), 6H (+3.4 pp) and 24H (+3.0 pp) the 95% bootstrap confidence intervals for the between-arm median difference all cross the zero reference line."></p>
+<figcaption>PONS OOS between-arm median differences and uncertainty</figcaption>
+</figure>
+</div>
+</section>
+<section id="sensitivity-result-must-not-override-primary-inference" class="level3">
+<h3 class="anchored" data-anchor-id="sensitivity-result-must-not-override-primary-inference">Sensitivity result must not override primary inference</h3>
+<p>The 6H <code>SIGNAL_SCOPE_SENSITIVITY</code> <em>severe-downside difference</em> interval is <code>[+1.80 pp, +17.33 pp]</code>, excluding zero (<code>CI_ABOVE_ZERO</code>). Under the frozen <code>PRIMARY_RESULT_REMAINS_PRIMARY__ROBUSTNESS_DOES_NOT_OVERRIDE</code> policy, this is a <strong>secondary sensitivity</strong> outcome (indicating higher severe downside in treatment under the 6H signal sensitivity window), not a primary significant finding, and must not be represented as generalizable proof of a trading advantage.</p>
+</section>
+<section id="evidence-provenance-and-verification-status" class="level3">
+<h3 class="anchored" data-anchor-id="evidence-provenance-and-verification-status">Evidence provenance and verification status</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 60%">
+<col style="width: 40%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Item</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Source file</td>
+<td><code>61j0_pons_oos_canonical_evidence_synthesis.csv</code></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Source SHA-256 (user-uploaded bytes)</td>
+<td><code>414c5b264c919287263509a0b01c6a213db45131e650a16247b6a7397c2445fd</code></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Local verification</td>
+<td>Exact source rows, arithmetic of differences, CIs, pre-registered horizons and bootstrap parameters were checked against uploaded 61J0</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Dune independent rerun</td>
+<td><strong>NOT RUN / NOT VERIFIED</strong> (Dune query budget exhausted)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Data provenance</td>
+<td>User-supplied frozen output, not original authenticated Dune execution receipt</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Scope</td>
+<td>PONS OOS only; second-origin replication remains 62B2A FAIL/HOLD</td>
+</tr>
+</tbody>
+</table>
+<p>No raw wallet addresses, private Dune output CSV, SQL archives, or internal handoff files are embedded in this public summary.</p>
+<hr>
+</section>
+</section>
+<section id="scope-provenance-and-research-status" class="level2">
+<h2 class="anchored" data-anchor-id="scope-provenance-and-research-status">Scope, provenance, and research status</h2>
+<p><strong>Two different temporal scopes must not be conflated:</strong></p>
+<ul>
+<li><strong>PONS reference OOS evaluation:</strong> <code>2026-09-03</code> through <code>2026-09-21</code> <strong>exclusive</strong>, according to frozen 61J0 evidence metadata; historical reference research, not second-origin validation.</li>
+<li><strong>Robinhood-chain second-origin candidate-selection window:</strong> <code>2026-06-17 20:12:21 UTC</code> through <code>2026-07-18 20:12:21 UTC</code> <strong>inclusive</strong>, from frozen 62B0. The candidate pool is not selected yet.</li>
+<li><strong>Second-origin data freeze cutoff:</strong> <code>2026-10-03 00:00:00 UTC</code>; this is a cutoff, not the observation period of every study artifact.</li>
+</ul>
+<p><strong>Evidence classes:</strong> source-file SHA-256 matching checks byte integrity after transfer only; they do not authenticate the original Dune execution. A locally reproduced arithmetic consistency check is distinct from a real-data Dune/Trino independent rerun. Research gate outcomes must state which class of evidence supports them.</p>
+<p><strong>Stage statuses:</strong> 62B0 specification validation <code>PASS</code>; 62B1A raw origin validation <code>PASS</code>; 62B2A DEX feasibility independent validation <code>FAIL / HOLD</code>; 62B2C local proposal <code>NOT RUN on Dune / NOT VALIDATED</code>.</p>
+<p>These findings are observational and do not establish independent human wallet identities, investment performance advantages, causal relationships, or live trading signals.</p>
+<hr>
+</section>
+<section id="robustness-sensitivity-7d-descriptive-checks" class="level2">
+<h2 class="anchored" data-anchor-id="robustness-sensitivity-7d-descriptive-checks">3. Robustness, Sensitivity &amp; 7D Descriptive Checks</h2>
+<p>Beyond the confirmatory primary scope (<code>PRIMARY_CORE_MAIN</code>), stage <code>61J0</code> synthesizes two robustness families (<code>LIQUIDITY_SENSITIVITY</code> and <code>SIGNAL_SCOPE_SENSITIVITY</code>) and one long-horizon descriptive check (<code>DESCRIPTIVE_7D</code>):</p>
+<section id="a.-median-return-exit-coverage-across-robustness-and-descriptive-families" class="level3">
+<h3 class="anchored" data-anchor-id="a.-median-return-exit-coverage-across-robustness-and-descriptive-families">A. Median Return &amp; Exit Coverage Across Robustness and Descriptive Families</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Evidence Family &amp; Role</th>
+<th>Scope / Window</th>
+<th>Horizon</th>
+<th style="text-align: right;">Treatment Coverage</th>
+<th style="text-align: right;">Control Coverage</th>
+<th style="text-align: right;">Treatment Median</th>
+<th style="text-align: right;">Control Median</th>
+<th style="text-align: right;">Median Point Delta</th>
+<th>Median Diff 95% Bootstrap CI</th>
+<th>Zero Relation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Liquidity Sensitivity</strong> (<code>ROBUSTNESS_SENSITIVITY</code>)</td>
+<td><code>CORE</code> / <code>EXTENDED_30M</code></td>
+<td>1H</td>
+<td style="text-align: right;">88.76%</td>
+<td style="text-align: right;">89.17%</td>
+<td style="text-align: right;">-44.44%</td>
+<td style="text-align: right;">-48.98%</td>
+<td style="text-align: right;">+4.54 pp</td>
+<td><code>[-13.53 pp, +21.12 pp]</code></td>
+<td><code>CI_CONTAINS_ZERO</code></td>
+</tr>
+<tr class="even">
+<td><strong>Liquidity Sensitivity</strong> (<code>ROBUSTNESS_SENSITIVITY</code>)</td>
+<td><code>CORE</code> / <code>EXTENDED_30M</code></td>
+<td>6H</td>
+<td style="text-align: right;">73.73%</td>
+<td style="text-align: right;">72.50%</td>
+<td style="text-align: right;">-54.72%</td>
+<td style="text-align: right;">-64.50%</td>
+<td style="text-align: right;">+9.78 pp</td>
+<td><code>[-9.48 pp, +24.86 pp]</code></td>
+<td><code>CI_CONTAINS_ZERO</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Liquidity Sensitivity</strong> (<code>ROBUSTNESS_SENSITIVITY</code>)</td>
+<td><code>CORE</code> / <code>EXTENDED_30M</code></td>
+<td>24H</td>
+<td style="text-align: right;">58.66%</td>
+<td style="text-align: right;">58.33%</td>
+<td style="text-align: right;">-59.61%</td>
+<td style="text-align: right;">-75.70%</td>
+<td style="text-align: right;">+16.09 pp</td>
+<td><code>[-13.21 pp, +24.36 pp]</code></td>
+<td><code>CI_CONTAINS_ZERO</code></td>
+</tr>
+<tr class="even">
+<td><strong>Signal Scope Sensitivity</strong> (<code>ROBUSTNESS_SENSITIVITY</code>)</td>
+<td><code>SENSITIVITY_6H</code> / <code>MAIN_5M</code></td>
+<td>1H</td>
+<td style="text-align: right;">76.34%</td>
+<td style="text-align: right;">76.47%</td>
+<td style="text-align: right;">-32.67%</td>
+<td style="text-align: right;">-38.17%</td>
+<td style="text-align: right;">+5.49 pp</td>
+<td><code>[-11.47 pp, +25.69 pp]</code></td>
+<td><code>CI_CONTAINS_ZERO</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Signal Scope Sensitivity</strong> (<code>ROBUSTNESS_SENSITIVITY</code>)</td>
+<td><code>SENSITIVITY_6H</code> / <code>MAIN_5M</code></td>
+<td>6H</td>
+<td style="text-align: right;">52.90%</td>
+<td style="text-align: right;">47.06%</td>
+<td style="text-align: right;">-51.24%</td>
+<td style="text-align: right;">-48.15%</td>
+<td style="text-align: right;">-3.08 pp</td>
+<td><code>[-28.79 pp, +15.41 pp]</code></td>
+<td><code>CI_CONTAINS_ZERO</code></td>
+</tr>
+<tr class="even">
+<td><strong>Signal Scope Sensitivity</strong> (<code>ROBUSTNESS_SENSITIVITY</code>)</td>
+<td><code>SENSITIVITY_6H</code> / <code>MAIN_5M</code></td>
+<td>24H</td>
+<td style="text-align: right;">37.45%</td>
+<td style="text-align: right;">42.65%</td>
+<td style="text-align: right;">-47.06%</td>
+<td style="text-align: right;">-53.88%</td>
+<td style="text-align: right;">+6.82 pp</td>
+<td><code>[-23.71 pp, +32.03 pp]</code></td>
+<td><code>CI_CONTAINS_ZERO</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Descriptive 7D</strong> (<code>DESCRIPTIVE_ONLY</code>)</td>
+<td><code>CORE</code> / <code>MAIN_5M</code></td>
+<td>7D (<code>604,800s</code>)</td>
+<td style="text-align: right;">11.01%</td>
+<td style="text-align: right;">7.21%</td>
+<td style="text-align: right;">-51.05%</td>
+<td style="text-align: right;">-18.08%</td>
+<td style="text-align: right;">-32.97 pp</td>
+<td><em>Not computed</em> (<code>DESCRIPTIVE_ONLY</code>)</td>
+<td><code>NO_CI_DESCRIPTIVE_ONLY</code></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="b.-severe-downside-le--90-coverage-confidence-intervals-in-robustness-checks" class="level3">
+<h3 class="anchored" data-anchor-id="b.-severe-downside-le--90-coverage-confidence-intervals-in-robustness-checks">B. Severe Downside (<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≤</mo><mi>−</mi><mn>90</mn><mi>%</mi></mrow><annotation encoding="application/x-tex">\le -90\%</annotation></semantics></math>) &amp; Coverage Confidence Intervals in Robustness Checks</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+<col style="width: 11%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Evidence Family</th>
+<th>Horizon</th>
+<th style="text-align: right;">Coverage Delta</th>
+<th>Coverage Diff 95% CI</th>
+<th style="text-align: right;">Treatment Severe</th>
+<th style="text-align: right;">Control Severe</th>
+<th style="text-align: right;">Severe Delta</th>
+<th>Severe Diff 95% CI</th>
+<th>Severe CI Relation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Liquidity Sensitivity</strong></td>
+<td>1H</td>
+<td style="text-align: right;">-0.41 pp</td>
+<td><code>[-6.96 pp, +6.59 pp]</code></td>
+<td style="text-align: right;">11.35%</td>
+<td style="text-align: right;">13.08%</td>
+<td style="text-align: right;">-1.73 pp</td>
+<td><code>[-9.53 pp, +5.67 pp]</code></td>
+<td><code>CI_CONTAINS_ZERO</code></td>
+</tr>
+<tr class="even">
+<td><strong>Liquidity Sensitivity</strong></td>
+<td>6H</td>
+<td style="text-align: right;">+1.23 pp</td>
+<td><code>[-8.29 pp, +10.88 pp]</code></td>
+<td style="text-align: right;">19.15%</td>
+<td style="text-align: right;">21.84%</td>
+<td style="text-align: right;">-2.69 pp</td>
+<td><code>[-13.03 pp, +7.23 pp]</code></td>
+<td><code>CI_CONTAINS_ZERO</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Liquidity Sensitivity</strong></td>
+<td>24H</td>
+<td style="text-align: right;">+0.33 pp</td>
+<td><code>[-10.54 pp, +10.98 pp]</code></td>
+<td style="text-align: right;">21.48%</td>
+<td style="text-align: right;">27.14%</td>
+<td style="text-align: right;">-5.67 pp</td>
+<td><code>[-18.07 pp, +6.58 pp]</code></td>
+<td><code>CI_CONTAINS_ZERO</code></td>
+</tr>
+<tr class="even">
+<td><strong>Signal Scope Sensitivity</strong></td>
+<td>1H</td>
+<td style="text-align: right;">-0.13 pp</td>
+<td><code>[-8.84 pp, +8.89 pp]</code></td>
+<td style="text-align: right;">7.98%</td>
+<td style="text-align: right;">3.85%</td>
+<td style="text-align: right;">+4.14 pp</td>
+<td><code>[-1.06 pp, +9.21 pp]</code></td>
+<td><code>CI_CONTAINS_ZERO</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Signal Scope Sensitivity</strong></td>
+<td>6H</td>
+<td style="text-align: right;">+5.84 pp</td>
+<td><code>[-4.25 pp, +16.14 pp]</code></td>
+<td style="text-align: right;">14.38%</td>
+<td style="text-align: right;">4.69%</td>
+<td style="text-align: right;">+9.70 pp</td>
+<td><code>[+1.80 pp, +17.33 pp]</code></td>
+<td><code>CI_ABOVE_ZERO</code></td>
+</tr>
+<tr class="even">
+<td><strong>Signal Scope Sensitivity</strong></td>
+<td>24H</td>
+<td style="text-align: right;">-5.19 pp</td>
+<td><code>[-15.38 pp, +4.41 pp]</code></td>
+<td style="text-align: right;">14.56%</td>
+<td style="text-align: right;">22.41%</td>
+<td style="text-align: right;">-7.85 pp</td>
+<td><code>[-20.79 pp, +4.39 pp]</code></td>
+<td><code>CI_CONTAINS_ZERO</code></td>
+</tr>
+<tr class="odd">
+<td><strong>Descriptive 7D</strong></td>
+<td>7D</td>
+<td style="text-align: right;">+3.81 pp</td>
+<td><em>Descriptive only</em></td>
+<td style="text-align: right;">32.00%</td>
+<td style="text-align: right;">12.50%</td>
+<td style="text-align: right;">+19.50 pp</td>
+<td><em>Descriptive only</em></td>
+<td><code>NO_CI_DESCRIPTIVE_ONLY</code></td>
+</tr>
+</tbody>
+</table>
+<details class="evidence-receipt" data-evidence-receipt="61I4A3_ROBUSTNESS">
+  <summary>
+    <span>📋 Evidence Receipt: Stage 61I4A3A — OOS Robustness &amp; Sensitivity Bootstrap Validation</span>
+    <span class="status-pill status-pill-pass">Historical Validated Snapshot (SHA-256 Verified)</span>
+  </summary>
+  <div class="receipt-body">
+    <div class="receipt-grid">
+      <div class="receipt-field">
+        <span class="receipt-field-label">Study Stage &amp; Role</span>
+        <span class="receipt-field-value"><code>61I4A3_OOS_ROBUSTNESS_BOOTSTRAP_CONFIDENCE_INTERVAL_SUMMARY</code> (Secondary Sensitivity &amp; 7D Descriptive)</span>
+      </div>
+      <div class="receipt-field">
+        <span class="receipt-field-label">Validator Artifact &amp; SHA-256</span>
+        <span class="receipt-field-value"><code>61i4a3a_oos_robustness_bootstrap_confidence_interval_validation.csv</code> (<code>088b062dad6bdf86...</code>)</span>
+      </div>
+      <div class="receipt-field">
+        <span class="receipt-field-label">Primary Protection Rule</span>
+        <span class="receipt-field-value"><code>PRIMARY_RESULT_REMAINS_PRIMARY__ROBUSTNESS_DOES_NOT_OVERRIDE</code></span>
+      </div>
+      <div class="receipt-field">
+        <span class="receipt-field-label">6H Signal Sensitivity Note</span>
+        <span class="receipt-field-value">The 6H severe-downside interval <code>[+1.80 pp, +17.33 pp]</code> reflects higher severe losses in sensitivity treatment (<code>14.38%</code> vs <code>4.69%</code>), not positive performance.</span>
+      </div>
+    </div>
+  </div>
+</details>
+<hr>
+</section>
+</section>
+<section id="evidence-traceability-provenance-ledger" class="level2">
+<h2 class="anchored" data-anchor-id="evidence-traceability-provenance-ledger">4. Evidence Traceability &amp; Provenance Ledger</h2>
+<p>Every metric and gate status published on this website maps to an auditable artifact:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Stage ID</th>
+<th>Artifact Identifier</th>
+<th>Source Class</th>
+<th>SHA-256 Digest (First 16 chars)</th>
+<th>Current Verification State</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong><code>61J0</code></strong></td>
+<td><code>61j0_pons_oos_canonical_evidence_synthesis.csv</code></td>
+<td>Frozen Dune Output CSV</td>
+<td><code>414c5b264c919287...</code></td>
+<td><strong>Canonical Verified</strong> (10 rows; SHA-256 &amp; arithmetic checked)</td>
+</tr>
+<tr class="even">
+<td><strong><code>61J0A</code></strong></td>
+<td><code>61j0a_pons_oos_canonical_evidence_synthesis_validation.csv</code></td>
+<td>Frozen Validator CSV</td>
+<td><code>7acc30bb50c8b343...</code></td>
+<td><strong>Canonical Verified</strong> (Dual-pass PASS)</td>
+</tr>
+<tr class="odd">
+<td><strong><code>61I4A3A</code></strong></td>
+<td><code>61i4a3a_oos_robustness_bootstrap_confidence_interval_validation.csv</code></td>
+<td>Frozen Validator CSV</td>
+<td><code>088b062dad6bdf86...</code></td>
+<td><strong>Canonical Verified</strong> (10,000 replicates)</td>
+</tr>
+<tr class="even">
+<td><strong><code>62A0</code></strong></td>
+<td><code>62a0_second_origin_replication_charter.csv</code></td>
+<td>Frozen Governance CSV</td>
+<td><code>d45cdfe703131d3d...</code></td>
+<td><strong>Locked Charter</strong></td>
+</tr>
+<tr class="odd">
+<td><strong><code>62B0</code></strong></td>
+<td><code>62b0_second_origin_candidate_universe_specification_freeze.csv</code></td>
+<td>Frozen Specification CSV</td>
+<td><code>efa5594823e928e2...</code></td>
+<td><strong>Locked Specification</strong> (<code>62B0A</code> PASS)</td>
+</tr>
+<tr class="even">
+<td><strong><code>62B1A</code></strong></td>
+<td><code>62b1a_second_origin_raw_first_dex_origin_universe_validation.csv</code></td>
+<td>Frozen Validator CSV</td>
+<td><code>424e73c309c2512d...</code></td>
+<td><strong>Validated Universe</strong> (<code>160,331</code> observed / <code>160,237</code> raw-eligible rows)</td>
+</tr>
+<tr class="odd">
+<td><strong><code>62B2A</code></strong></td>
+<td><code>62b2a_second_origin_early_cohort_dex_feasibility_prefilter_validation.csv</code></td>
+<td>Frozen Validator CSV</td>
+<td><code>921188d5375c68da...</code></td>
+<td><strong>FAIL / HOLD</strong> (<code>198</code> accounting error rows; <code>2/2/4</code> mismatches)</td>
+</tr>
+<tr class="even">
+<td><strong><code>62B2C_V2</code></strong></td>
+<td><code>sql/62b2c_v2_early_cohort_dex_feasibility_prefilter_three_state.sql</code></td>
+<td>Local Experimental SQL</td>
+<td>Local Working Tree</td>
+<td><strong>EXPERIMENTAL DRAFT</strong> (50/50 local SQLite tests PASS; <strong>NOT run on Dune</strong>)</td>
+</tr>
+<tr class="odd">
+<td><strong><code>62B2CA_V2</code></strong></td>
+<td><code>sql/62b2ca_v2_early_cohort_dex_feasibility_prefilter_three_state_validation.sql</code></td>
+<td>Local Experimental SQL</td>
+<td>Local Working Tree</td>
+<td><strong>EXPERIMENTAL DRAFT</strong> (Enforces <code>HOLD</code> on unresolved; <strong>NOT run on Dune</strong>)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="explicit-scientific-statistical-limitations" class="level2">
+<h2 class="anchored" data-anchor-id="explicit-scientific-statistical-limitations">5. Explicit Scientific &amp; Statistical Limitations</h2>
+<ol type="1">
+<li><strong>Observational Design (Not Causal)</strong>: The study evaluates observational differences under pre-registered sampling rules. Unobserved confounders—such as MEV bundling, private orderflow, or deployer-affiliated liquidity provisioning—cannot be eliminated from public ledger data alone.</li>
+<li><strong>Computational Wallet Units <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≠</mo><annotation encoding="application/x-tex">\neq</annotation></semantics></math> Human Individuals</strong>: On-chain addresses are pseudonymous state-machine identifiers. A cohort of <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>40</mn></mrow><annotation encoding="application/x-tex">\ge 40</annotation></semantics></math> unique addresses does not guarantee 40 independent human decision-makers.</li>
+<li><strong>Severe Horizon Censoring</strong>: Over 55% of cohort positions lack usable 5-minute DEX exit liquidity by 24H (<code>40.55%</code> treatment / <code>44.17%</code> control usable coverage), and nearly 90% lack exit liquidity by 7D (<code>11.01%</code> / <code>7.21%</code>). Forward return medians are conditional on having a usable exit observation.</li>
+<li><strong>Execution Regime Specificity</strong>: Both PONS and the second-origin candidate universe are observed on the <code>robinhood</code> blockchain within distinct frozen windows (<code>2026-09-03</code> to <code>2026-09-21</code> UTC exclusive for PONS OOS; <code>2026-06-17 20:12:21</code> to <code>2026-07-18 20:12:21</code> UTC inclusive for second-origin candidate discovery). Findings do not automatically generalize to other chains or market regimes.</li>
+<li><strong>Second-Origin Replication Halted at <code>62B2A</code></strong>: Because stage <code>62B2A</code> failed with 198 accounting-error token rows, no second origin has been attributed (<code>62B3</code>), frozen (<code>62B4</code>), or selected (<code>62B5</code>).</li>
+</ol>
+<hr>
+<div class="callout callout-style-default callout-important callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Important</span>Regulatory &amp; Research Disclaimer
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>All figures presented above are historical observational data from a scientific research study. This content is provided strictly for academic and informational purposes. It does not constitute investment advice, financial analysis, trading recommendations, or an endorsement of any digital asset.</p>
+</div>
+</div>
+<p><em>Last updated: 2026-11-05</em><br>
+<em>Data Authority: Stage <code>61J0</code> Canonical Evidence Synthesis &amp; Stage <code>62B2A</code> Validation Audit</em></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/dogukanerer\.github\.io\/research-lab");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../nextmove/index.html" class="pagination-link" aria-label="1. Study Overview">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">1. Study Overview</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../nextmove/methodology.html" class="pagination-link" aria-label="3. Methodology &amp; Protocol">
+        <span class="nav-page-text">3. Methodology &amp; Protocol</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Erer Research Lab — Independent Quantitative On-Chain Microstructure &amp; Replication Research. Lead: Doğukan Erer.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Strictly observational &amp; academic research. Not financial advice, trading signals, or asset endorsements.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="./site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

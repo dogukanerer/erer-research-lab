@@ -1,0 +1,90 @@
+---
+pagetitle: "Evidence Desk"
+description: "Compare Bitcoin and Ethereum transaction counts and active addresses across complete UTC days."
+---
+
+```{=html}
+<div class="intro"><div><div class="eyebrow">The Evidence Desk</div>
+<h1>Research, in the open.</h1>
+<p>Compare network activity and token supply, then reproduce the results offline.</p></div>
+<div class="actions"><a href="#explorer">Explore data →</a><a href="research.html">Read research →</a></div></div>
+<div class="feature"><div><div class="eyebrow">Field study 001 / Historical</div>
+<h2>One week, two measures<br>of network activity.</h2>
+<p>17–23 May 2026 · BTC / ETH</p><a href="research.html#study">Read the study →</a></div><figure class="ratios" aria-label="Historical ETH to BTC ratios, 17–23 May 2026"><figcaption>ETH / BTC · 17–23 May 2026</figcaption><div><b>3.37×</b> transactions</div><div><b>1.37×</b> active address-days</div></figure></div>
+<h2>What would you like to investigate?</h2><div class="entries" id="questions"></div>
+<details id="figures"><summary>Chart library · 8 figures</summary><div class="entries" id="library"></div></details>
+<div class="shortcuts"><a href="projects.html">Projects ↗</a><a href="notes.html#methods">Methods ↗</a><a href="#saved">Saved views ↓</a></div>
+<div class="meta" id="explorer" tabindex="-1"><h2>Explore data</h2><span id="span">Loading UTC coverage…</span></div>
+<div class="deskline"><div class="switch" role="group" aria-label="Dataset"><button id="networkTab" aria-pressed="true">Network activity</button><button id="supplyTab" aria-pressed="false">Stablecoin supply</button></div>
+<div class="actions"><button id="compare">Compare</button><a href="#saved">Save view</a><button id="share">Copy link</button><button id="exportOpen">Export ↓</button></div></div>
+<p id="notice" role="status"></p>
+<details id="download"><summary>Export options</summary><div id="formats"></div><button id="pack">Download Evidence Pack</button> <button id="python">Python</button>
+<p>Python needs the other files in the Evidence Pack. Extract the ZIP and run <code>python reproduce.py</code> offline.</p><p id="receipt" role="status"></p></details>
+<div id="periodDesk" hidden></div>
+<div id="paper" hidden><strong>Viewing related data from <a href="research.html#study">One week, two measures of activity</a></strong>
+<p>The paper uses a fixed archive. The explorer uses a newer API series that may include revisions.</p>
+<a href="research.html#study">Back to paper</a> · <button id="clearPaper">Reset</button></div>
+<section id="workbench" aria-label="Quantitative workbench">
+
+<div class="controls">
+<label>Network<select id="asset"><option value="both">BTC + ETH</option><option value="btc">Bitcoin</option><option value="eth">Ethereum</option></select></label>
+<label>Metric<select id="metric"><option value="TxCnt">Transactions</option><option value="AdrActCnt">Active addresses</option><option value="ratio">Tx / active address</option></select></label>
+<div><span id="period">Range</span><div id="ranges" role="group" aria-labelledby="period"><button>30D</button><button>90D</button><button>1Y</button><button>ALL</button><button>Custom</button></div></div>
+<button id="reset">Reset</button>
+</div>
+<form id="custom" hidden><label>From<input type="date" id="from" required></label><label>Through<input type="date" id="to" required></label><button>Apply dates</button></form>
+<div id="overlay"><label><input type="checkbox" id="events"> Events</label></div>
+<details id="advanced"><summary>Analysis overlays</summary>
+<div class="controls">
+<label>Smoothing<select id="ma"><option value="0">Raw daily</option><option value="7">MA 7</option><option value="30">MA 30</option><option value="90">MA 90</option></select></label>
+<label>BTC × ETH correlation<select id="corr"><option value="0">Off</option><option value="30">30 days</option><option value="90">90 days</option></select></label>
+<label><input id="base" type="checkbox"> Base 100</label><label><input id="log" type="checkbox"> Log scale</label><label><input id="z" type="checkbox"> Flag |z| ≥ 2</label>
+</div>
+<p>Correlation uses raw levels on both networks, even in a single-network view. Log applies only to the main plot. <a href="notes.html#methods">Formulas and limitations</a></p></details>
+<div id="stage">
+<div class="meta"><h2 id="title">Transactions</h2><span id="extent">Loading dates…</span></div>
+<div id="legend"><span class="btc">━━ BTC</span> <span class="eth">┅┅ ETH</span><span id="units">Count per day</span><span>Coin Metrics · <a id="method" href="notes.html#method-TxCnt">Method</a></span></div>
+<div id="eventnote" hidden aria-live="polite"></div>
+<div id="markers" hidden></div>
+<div id="chart" tabindex="0" role="slider" aria-label="Inspect UTC day. Use arrow keys, Home or End. Escape clears selection." aria-valuemin="0" aria-valuemax="89" aria-valuenow="0"></div>
+<div id="readout" role="status"></div>
+<p id="detail"></p>
+</div>
+<div class="meta"><h2>Period summary</h2><span id="status" role="status">Checking observations…</span></div>
+<div id="summary"></div>
+<p>Summary values use the raw series. Daily variability measures the sample spread of adjacent fractional changes. Active addresses can repeat and one person may use several. Network designs differ. Counts and ratios cannot identify users or measure capital locked.</p>
+<div class="meta"><h2>Observations</h2><div id="exports"><button id="json">JSON</button> <button id="csv">CSV</button> <button id="png">Chart PNG</button></div></div>
+<p id="count" role="status"></p>
+<div class="scroll" role="region" aria-label="Scrollable daily values" tabindex="0">
+<table data-quarto-disable-processing="true" id="values"><thead><tr><th><button data-sort="date">UTC date</button></th><th><button data-sort="asset">Asset</button></th><th><button data-sort="raw">Raw</button></th><th><button data-sort="display">Plotted</button></th><th>z score</th><th>Pearson r</th></tr></thead><tbody></tbody></table></div>
+<div class="meta"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
+<details id="coverage"><summary>Provenance &amp; coverage</summary><p id="info"></p><p id="digest"></p><p>ALL covers the locally published calendar. Each range ends at the latest paired observation unless you select custom dates. A dash means unavailable. The archive is stale 42 hours after the latest UTC day ends (18:00 UTC the following day, after the 14:37 UTC daily refresh). The collection outcome describes the data check only.</p></details>
+<p class="credit">Data by <a href="https://community-api.coinmetrics.io/v4/timeseries/asset-metrics?assets=btc,eth&amp;metrics=TxCnt,AdrActCnt&amp;frequency=1d&amp;page_size=2">Coin Metrics, Inc</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0 (NonCommercial)</a> · Code: MIT · Paired UTC counts and derived statistics · <a href="data/latest.json">Source snapshot</a></p>
+<a href="research.html">Read the fixed seven-day study →</a>
+<noscript>Enable JavaScript for the explorer or download the source snapshot above.</noscript>
+</section>
+<section id="supply" hidden aria-label="Ethereum stablecoin supply">
+<h2>Ethereum supply</h2>
+<p>USDC and USDT · Ethereum only · Native tokens, not USD or global supply.</p>
+<p id="supplyStatus" role="status"></p>
+<button id="retry" hidden>Retry supply</button><div id="supplyView" hidden>
+<div class="controls"><label>Series<select id="pair"><option value="pair">USDC vs USDT · Base 100</option><option value="usdc">USDC · tokens</option><option value="usdt">USDT · tokens</option><option value="cross">USDC vs ETH tx · Base 100</option></select></label>
+<label>Range<select id="srange"><option value="30">30D</option><option value="90" selected>90D</option><option value="365">1Y</option><option value="all">ALL</option><option hidden id="pinned" value="fixed">Fixed dates</option></select></label></div>
+<div id="slegend"></div><a href="notes.html#method-SplyCur">Coin Metrics · Method</a><p id="sdates"></p>
+<p id="latestStock"></p><div id="splot" tabindex="0" role="slider" aria-label="Inspect daily supply with arrow keys" aria-valuemin="0" aria-valuenow="0" aria-valuemax="89"></div>
+<p id="sread" role="status"></p>
+<div class="meta"><h2>Daily observations</h2><div id="sdownloads"><button>JSON</button> <button>CSV</button> <button>PNG</button></div></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Supply observations">
+<table data-quarto-disable-processing="true" id="srows"><thead><tr><th>UTC date</th><th>Series</th><th>Raw value</th><th>Plotted</th></tr></thead><tbody></tbody></table></div>
+<div class="meta"><button id="sprev">Previous</button><span id="spage"></span><button id="snext">Next</button></div>
+<p class="credit">End-of-day <a href="https://community-api.coinmetrics.io/v4/reference-data/asset-metrics?metrics=SplyCur">SplyCur</a> · <a href="https://community-api.coinmetrics.io/v4/reference-data/assets?assets=usdc_eth,usdt_eth">Coin Metrics, Inc</a> · <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0 (NonCommercial)</a> · Code: MIT. Paired by UTC date. Missing days remain gaps. Indexed comparisons start on the first shared positive date. Raw token amounts are rounded for display. Downloads retain decimal strings.</p>
+<p class="credit" id="smeta"></p>
+</div></section>
+```
+
+```{=html}
+<section id="saved"><h2>Saved views</h2><p>Stored on this device. Fixed dates can be revised. Only a pack freezes the data.</p>
+<form id="saveForm"><label>Name <input id="viewName" maxlength="60" required></label> <label><input type="checkbox" id="fixed"> Fix dates</label> <button>Save current view</button></form>
+<p id="saveStatus" role="status"></p><div id="savedList"></div></section>
+<script type="module" src="explorer.js"></script>
+```

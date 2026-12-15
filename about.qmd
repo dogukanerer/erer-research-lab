@@ -1,0 +1,18 @@
+---
+title: About
+description: "Erer Research Lab is a free personal research and education site about onchain data."
+---
+
+## Data, markets and experiments
+
+Kripto piyasalarını veri, görselleştirme ve küçük deneyler üzerinden inceliyorum.
+
+Bu site; öğrendiğim konuları, yaptığım veri analizlerini, araştırmaları ve zaman içinde geliştireceğim projeleri bir araya getirdiğim kişisel çalışma alanıdır.
+
+## Research practice
+
+I use Python, SQL and data visualization to explore onchain activity. Each new study fixes its inputs so that another reader can check the arithmetic after the explorer updates.
+
+This is a free, noncommercial personal research and education project. Source code and original prose are licensed under the MIT License. Coin Metrics, Inc data is adapted separately under [CC BY-NC 4.0 (NonCommercial)](https://creativecommons.org/licenses/by-nc/4.0/). Reassess the license and secure any necessary permission before commercial use.
+
+[Inspect the source and report issues](https://github.com/dogukanerer/erer-research-lab)

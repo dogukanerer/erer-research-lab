@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 850 335" role="img" aria-labelledby="title desc">
+<title id="title">PONS OOS | Usable exit coverage</title>
+<desc id="desc">Usable-exit coverage declines at longer horizons; not all included wallets have usable price observations.</desc>
+<rect width="850" height="335" fill="white"/>
+<text x="25" y="34" fill="#10243d" font-family="Arial,sans-serif" font-size="20" font-weight="bold">PONS OOS | Usable exit coverage</text>
+<line x1="110" x2="800" y1="260.00" y2="260.00" stroke="#dce5ef" stroke-width="1"/>
+<text x="96" y="264.00" text-anchor="end" fill="#34475c" font-family="Arial,sans-serif" font-size="12">+0%</text>
+<line x1="110" x2="800" y1="213.75" y2="213.75" stroke="#dce5ef" stroke-width="1"/>
+<text x="96" y="217.75" text-anchor="end" fill="#34475c" font-family="Arial,sans-serif" font-size="12">+25%</text>
+<line x1="110" x2="800" y1="167.50" y2="167.50" stroke="#dce5ef" stroke-width="1"/>
+<text x="96" y="171.50" text-anchor="end" fill="#34475c" font-family="Arial,sans-serif" font-size="12">+50%</text>
+<line x1="110" x2="800" y1="121.25" y2="121.25" stroke="#dce5ef" stroke-width="1"/>
+<text x="96" y="125.25" text-anchor="end" fill="#34475c" font-family="Arial,sans-serif" font-size="12">+75%</text>
+<line x1="110" x2="800" y1="75.00" y2="75.00" stroke="#dce5ef" stroke-width="1"/>
+<text x="96" y="79.00" text-anchor="end" fill="#34475c" font-family="Arial,sans-serif" font-size="12">+100%</text>
+<rect x="163" y="126.63" width="42" height="133.37" fill="#2563eb"/>
+<text x="184" y="117.63" text-anchor="middle" fill="#10243d" font-family="Arial,sans-serif" font-size="12">72.1%</text>
+<rect x="215" y="113.54" width="42" height="146.46" fill="#c2410c"/>
+<text x="236" y="104.54" text-anchor="middle" fill="#10243d" font-family="Arial,sans-serif" font-size="12">79.2%</text>
+<text x="210" y="284" text-anchor="middle" fill="#10243d" font-family="Arial,sans-serif" font-size="13">1H</text>
+<rect x="383" y="169.31" width="42" height="90.69" fill="#2563eb"/>
+<text x="404" y="160.31" text-anchor="middle" fill="#10243d" font-family="Arial,sans-serif" font-size="12">49.0%</text>
+<rect x="435" y="164.42" width="42" height="95.58" fill="#c2410c"/>
+<text x="456" y="155.42" text-anchor="middle" fill="#10243d" font-family="Arial,sans-serif" font-size="12">51.7%</text>
+<text x="430" y="284" text-anchor="middle" fill="#10243d" font-family="Arial,sans-serif" font-size="13">6H</text>
+<rect x="603" y="184.98" width="42" height="75.02" fill="#2563eb"/>
+<text x="624" y="175.98" text-anchor="middle" fill="#10243d" font-family="Arial,sans-serif" font-size="12">40.6%</text>
+<rect x="655" y="178.29" width="42" height="81.71" fill="#c2410c"/>
+<text x="676" y="169.29" text-anchor="middle" fill="#10243d" font-family="Arial,sans-serif" font-size="12">44.2%</text>
+<text x="650" y="284" text-anchor="middle" fill="#10243d" font-family="Arial,sans-serif" font-size="13">24H</text>
+<rect x="210" y="303" width="12" height="12" fill="#2563eb"/>
+<text x="228" y="313" fill="#10243d" font-family="Arial,sans-serif" font-size="12">Treatment</text>
+<rect x="490" y="303" width="12" height="12" fill="#c2410c"/>
+<text x="508" y="313" fill="#10243d" font-family="Arial,sans-serif" font-size="12">Control</text>
+</svg>

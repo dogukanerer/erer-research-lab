@@ -1,0 +1,48 @@
+---
+title: Notes
+description: "Practical checks for missing counts, duplicate dates and changing research inputs."
+---
+
+Field notes on network measurement and reproducible analysis.
+
+## Python · Keep zero visible
+
+A test like `if not count` catches zero and missing values together. Check `count is None` first. Reject an empty CSV cell before calling `int()`.
+
+## SQL · Check the observation key
+
+Grouping by date alone would flag two networks as duplicates. Check the pair before calculating totals.
+
+```sql
+SELECT asset, day, COUNT(*) AS copies
+FROM observations
+GROUP BY asset, day
+HAVING COUNT(*) > 1;
+```
+
+This detects repeated rows. To find missing days, compare the keys against a calendar for each asset.
+
+## Onchain data · Keep two clocks
+
+Record both the UTC day being measured and the time you retrieved the file. A successful download can still contain months-old observations.
+
+
+## Reading the workbench {#methods}
+
+**Scale and scope.** A point measures one UTC day. Tx per active address divides transactions by positive active addresses on that network and date. Bitcoin batching and Ethereum contract activity limit direct comparisons. The ratio cannot tell you how often a person transacts.
+
+**Smoothing and indexing.** MA7, MA30 and MA90 average the last N consecutive calendar days including the target. We use available history before the selected window. A missing day invalidates the window. Base 100 divides each plotted value by the first positive value on a common visible date, then multiplies by 100. Earlier points stay blank. Log display hides nonpositive values and leaves the exported numbers unchanged.
+
+**Co-movement.** Pearson r uses 30 or 90 complete paired daily levels through each date. A flat series or missing pair leaves a gap. Trends can inflate level correlation. Shared movement cannot establish causality.
+
+**Unusual days.** The z score subtracts the preceding 30-day mean from today's raw value and divides by those prior days’ population standard deviation. A zero spread or incomplete history leaves a gap. The absolute threshold of two is descriptive. It establishes neither significance nor fraud.
+
+**Summary.** The raw mean, median and extremes omit gaps. Endpoint change divides the last valid value by the first valid value and subtracts one. A zero first value or fewer than two observations leaves change undefined. Daily variability uses the sample standard deviation of adjacent daily fractional changes, requiring a positive denominator and at least two changes. It measures activity variation, not price risk.
+
+## Metric dictionary
+
+[Coin Metrics Community](https://community-api.coinmetrics.io/v4/reference-data/asset-metrics) · [CC BY-NC 4.0 (NonCommercial)](https://creativecommons.org/licenses/by-nc/4.0/) · Code: MIT. Daily UTC checks cover up to 1,095 complete days. See the [explorer](index.html#explorer) for actual coverage. Zero is an observation. Missing values stay blank and invalidate rolling windows. Log axes omit nonpositive points.
+
+```{=html}
+<div id="dictionary"></div>
+```

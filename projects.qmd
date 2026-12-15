@@ -1,0 +1,31 @@
+---
+title: Projects
+description: "Open tools for checking network activity, token supply and exchange evidence."
+---
+
+::: {.catalog}
+## Research Data Explorer
+
+**Interactive study tool** · Compare Bitcoin and Ethereum across up to 1,095 calendar days. Inspect moving averages, co-movement and unusual observations, then download the selected data with its source and license.
+
+[Open the explorer](index.qmd#explorer) · [Source](https://github.com/dogukanerer/erer-research-lab)
+
+:::
+
+::: {.catalog}
+## Equity Evidence Lens
+
+**Live** · Inspect sampled tokenized stock supply on Base, filter changes and export evidence. A change in sampled supply alone cannot tell you who traded.
+
+[Launch demo](https://dogukanerer.github.io/equity-evidence-lens/) · [Source](https://github.com/dogukanerer/equity-evidence-lens)
+
+:::
+
+::: {.catalog}
+## NextMove
+
+**Historical release** · Explore the early-cohort DEX study, including its fixed sample, sensitivity checks and replication constraints.
+
+[Study overview](nextmove/index.html) · [Evidence](nextmove/evidence.html) · [Governance](nextmove/governance.html)
+
+:::
