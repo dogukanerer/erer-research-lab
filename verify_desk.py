@@ -75,10 +75,9 @@ def run(b, base, bind, audit, download, live):
         live_script = t.request.get(base + "reproduce.py")
         assert live_script.ok
         expected_script = live_script.body()
-        assert (
-            hashlib.sha256(expected_script).hexdigest()
-            == t.locator('meta[name="reference"]').get_attribute("content")
-        )
+        assert hashlib.sha256(expected_script).hexdigest() == t.locator(
+            'meta[name="reference"]'
+        ).get_attribute("content")
     else:
         expected_script = Path("_site/reproduce.py").read_bytes()
     for i, url in enumerate(
